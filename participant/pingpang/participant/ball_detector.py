@@ -1,17 +1,8 @@
-"""球检测模型最小实现（官方示例，教学基线，不追精度）。
+"""Three-frame visual localization with connected heatmap components.
 
-参赛者仿写本文件即可完成完整接入（含 TensorRT）：
-  1. 权重只带 ONNX（weights/ball.onnx，跨机器可移植的唯一交付格式）
-  2. 模型加载 / TRT 转换由参赛者在 Solution.prepare 里自己写——见 solution.py
-  3. 本文件只管预处理 + 推理 + 解码
-
-预处理在 CPU（cv2+numpy）做：resize 到 288x512 -> /255 -> ImageNet mean/std
--> 3 帧滑动栈拼 (1,9,288,512)；解码取 ch1 热图 >0.7 的 blob 加权质心，
-坐标按 sx=W/512, sy=H/288 回原分辨率
-
-已知简化（与更复杂实现的差异，README 有声明）：
-  - cv2.resize 与 F.interpolate 有微小数值差异，不保证逐字节一致
-  - 不做多窗口投票，固定解码输出通道 ch1（中间帧，固有 1 帧滞后）
+The network is shared with the reference; temporal voting and event inference
+are independent. All three output channels are retained, with explicit frame
+alignment. No additional model evaluation is needed for three-window voting.
 """
 
 from __future__ import annotations
@@ -24,7 +15,7 @@ import numpy as np
 IN_H, IN_W = 288, 512
 _MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
 _STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
-SCORE_TH = 0.7
+SCORE_TH = 0.55
 OUT_CHANNEL = 1  # 3 通道热图对应 buffer 的 [旧, 中, 新] 三帧，取中间帧
 
 
@@ -52,14 +43,37 @@ class BallDetector:
     # ── 推理 + 解码 ─────────────────────────────────────────────────────────
     def detect(self, frame_rgb: np.ndarray, orig_w: int, orig_h: int) -> dict | None:
         """返回 {"x","y","conf"}（原分辨率像素）或 None。当前帧结果对应 ch1（滞后 1 帧）。"""
+        return self.infer_input(self.build_input(frame_rgb), orig_w, orig_h)
+
+    def build_input(self, frame_rgb: np.ndarray) -> np.ndarray:
+        """CPU preprocessing can run ahead of the single GPU inference worker."""
         self._buf.append(self._normalize(frame_rgb))
         self._buf = self._buf[-3:]
-        inp = np.concatenate(self._buf, axis=0)[None]  # (1,9,288,512)
+        return np.concatenate(self._buf, axis=0)[None]
+
+    def flush_last(self, orig_w: int, orig_h: int) -> dict | None:
+        """Repeat the final frame so the middle output refers to the real last frame."""
+        return self.infer_input(self.build_flush_input(), orig_w, orig_h)
+
+    def build_flush_input(self) -> np.ndarray:
+        self._buf.append(self._buf[-1])
+        self._buf = self._buf[-3:]
+        return np.concatenate(self._buf, axis=0)[None]
+
+    def infer_input(self, inp: np.ndarray, orig_w: int, orig_h: int) -> dict | None:
+        """Thread-safe with respect to the frame buffer; the model is one worker."""
         heat = self._infer(inp)[0, OUT_CHANNEL]        # (288,512) sigmoid 已含
-        mask = heat > SCORE_TH
+        mask = (heat > SCORE_TH).astype(np.uint8)
         if not mask.any():
             return None
-        ys, xs = np.nonzero(mask)
+        n, labels, stats, _ = cv2.connectedComponentsWithStats(mask, 8)
+        if n <= 1:
+            return None
+        masses = np.bincount(labels.ravel(), weights=(heat * mask).ravel(),
+                             minlength=n)
+        masses[0] = 0
+        component = int(np.argmax(masses))
+        ys, xs = np.nonzero(labels == component)
         w = heat[ys, xs].astype(np.float64)
         total = w.sum()
         cx = float((xs * w).sum() / total)
@@ -67,5 +81,30 @@ class BallDetector:
         return {
             "x": cx * orig_w / IN_W,
             "y": cy * orig_h / IN_H,
-            "conf": float(heat[mask].max()),
+            "conf": float(w.max()),
         }
+
+    def infer_candidates(self, inp: np.ndarray) -> list:
+        """Return up to three components/channel in a 1920 x 1080 plane.
+
+        For an input ending at f, channels 0/1/2 represent f-2/f-1/f.
+        Coordinates stay in this normalized plane until final output scaling.
+        """
+        result = []
+        for heat in self._infer(inp)[0]:
+            mask = (heat > .35).astype(np.uint8)
+            n, labels, _, _ = cv2.connectedComponentsWithStats(mask, 8)
+            masses = np.bincount(labels.ravel(), weights=(heat * mask).ravel(),
+                                 minlength=n)
+            masses[0] = 0
+            found = []
+            for component in np.argsort(masses)[::-1][:3]:
+                if masses[component] <= 0:
+                    continue
+                yy, xx = np.nonzero(labels == component)
+                weights = heat[yy, xx]
+                found.append((float(np.dot(xx, weights) / weights.sum() * 1920 / IN_W),
+                              float(np.dot(yy, weights) / weights.sum() * 1080 / IN_H),
+                              float(weights.max()), float(weights.sum())))
+            result.append(found)
+        return result

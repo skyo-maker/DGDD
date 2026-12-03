@@ -1,0 +1,41 @@
+{
+  "files": {
+    "participant/pingpang/participant/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "participant/pingpang/participant/solution.py": {
+      "bytes": 4854,
+      "sha256": "68a7704cdeab62a9610af1712b8bc9fb7de1f9c71e34047bafd3184ca90d2631"
+    },
+    "participant/pingpang/participant/event_logic.py": {
+      "bytes": 4719,
+      "sha256": "5198d39ae9f0109d9b8f55a976cc3ec0b080d35e4dc2732545fed2f7c556d5bf"
+    },
+    "participant/pingpang/participant/ball_detector.py": {
+      "bytes": 5013,
+      "sha256": "de43388559618513ccdc9dcb48c9b4f07b21d33ba33e435789d5dcee05d463b2"
+    },
+    "participant/pingpang/participant/table_detector.py": {
+      "bytes": 3275,
+      "sha256": "6927b6e978df420013ae5d847674bac0ffca1c16b515c3a371ee141f772da535"
+    },
+    "participant/pingpang/participant/configs/inference.json": {
+      "bytes": 168,
+      "sha256": "1a6e3e4602399860b8e49ade470faa91c1f201913f89c27b84adadf32ac70533"
+    },
+    "participant/pingpang/participant/weights/ball.onnx": {
+      "bytes": 5318190,
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543"
+    },
+    "participant/pingpang/participant/weights/table.onnx": {
+      "bytes": 45094102,
+      "sha256": "6b960eb37a4d3fbd59e8e6bdc3a7c0e2f3820dd62b9585e83d71e577c3e476e2"
+    }
+  },
+  "archive": {
+    "path": "D:\\DGDD\\out\\pingpang_v2_runtime_overlay.zip",
+    "bytes": 46739555,
+    "sha256": "541e67e425394563eb3ebe324d11e942c8d17ed9e638c63875de981e58c0f5ee"
+  }
+}

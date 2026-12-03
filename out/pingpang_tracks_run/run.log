@@ -1,0 +1,26 @@
+2026-09-25T16:55:02 [INFO] manifest=D:\DGDD\participant\pingpang\public_data\manifest.json videos=15 decoder=cpu solution=participant.solution:Solution
+2026-09-25T16:55:03 [INFO] prepare 完成（1.0s）
+2026-09-25T16:55:05 [INFO] v000001 [0度] ok: 125 帧 / 2 落点 / 2.7s
+2026-09-25T16:55:08 [INFO] v000010 [0度] ok: 116 帧 / 4 落点 / 2.4s
+2026-09-25T16:55:11 [INFO] v000019 [0度] ok: 178 帧 / 5 落点 / 3.6s
+2026-09-25T16:55:13 [INFO] v000028 [0度] ok: 101 帧 / 5 落点 / 2.0s
+2026-09-25T16:55:15 [INFO] v000037 [0度] ok: 95 帧 / 4 落点 / 1.9s
+2026-09-25T16:56:19 [INFO] manifest=D:\DGDD\participant\pingpang\public_data\manifest.json videos=15 decoder=cpu solution=participant.solution:Solution
+2026-09-25T16:56:20 [INFO] prepare 完成（0.8s）
+2026-09-25T16:56:22 [INFO] v000001 [0度] ok: 125 帧 / 2 落点 / 2.7s
+2026-09-25T16:56:25 [INFO] v000010 [0度] ok: 116 帧 / 4 落点 / 2.4s
+2026-09-25T16:56:29 [INFO] v000019 [0度] ok: 178 帧 / 5 落点 / 3.8s
+2026-09-25T16:56:31 [INFO] v000028 [0度] ok: 101 帧 / 5 落点 / 2.3s
+2026-09-25T16:56:33 [INFO] v000037 [0度] ok: 95 帧 / 4 落点 / 2.3s
+2026-09-25T16:56:38 [INFO] v000038 [45度] ok: 197 帧 / 6 落点 / 4.4s
+2026-09-25T16:56:40 [INFO] v000047 [45度] ok: 89 帧 / 6 落点 / 2.2s
+2026-09-25T16:56:43 [INFO] v000057 [45度] ok: 131 帧 / 9 落点 / 3.2s
+2026-09-25T16:56:46 [INFO] v000066 [45度] ok: 113 帧 / 6 落点 / 2.7s
+2026-09-25T16:56:47 [INFO] v000075 [45度] ok: 68 帧 / 5 落点 / 1.8s
+2026-09-25T16:56:52 [INFO] v000085 [45度] ok: 208 帧 / 9 落点 / 5.0s
+2026-09-25T16:56:55 [INFO] v000094 [45度] ok: 98 帧 / 3 落点 / 2.5s
+2026-09-25T16:57:00 [INFO] v000095 [90度] ok: 221 帧 / 12 落点 / 5.1s
+2026-09-25T16:57:04 [INFO] v000106 [90度] ok: 191 帧 / 11 落点 / 4.4s
+2026-09-25T16:57:09 [INFO] v000117 [90度] ok: 178 帧 / 10 落点 / 4.2s
+2026-09-25T16:57:09 [INFO] validate: 97 行, 0 非法, 0 近邻重复警告
+2026-09-25T16:57:09 [INFO] 完成 status=ok -> D:\DGDD\out\pingpang_tracks_run

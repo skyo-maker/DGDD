@@ -1,0 +1,8 @@
+{
+  "fit_half_window": 2.5,
+  "gravity_regularization": 4.0,
+  "min_vertical_impulse": 15.0,
+  "max_fit_error": 6.0,
+  "polygon_margin": 20.0,
+  "table_interval": 20
+}

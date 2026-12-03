@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+
+# Local container image and generated packages.
+/sport-base_v1/
+/out/*.zip
+
+# Local dependencies and caches.
+/out/export_deps/
+/out/pydeps/
+/out/pydeps_gpu/
+/dev_pingpang/docs/.matplotlib/
+trt_cache/
+
+# Archived implementations from before V2.
+/dev_pingpang/reference_solution.py
+/dev_pingpang/iteration2/ball_detector.py
+/dev_pingpang/iteration2/event_logic.py
+/dev_pingpang/iteration2/solution.py

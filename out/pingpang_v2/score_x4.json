@@ -1,0 +1,123 @@
+{
+  "by_angle": {
+    "0度": {
+      "tp": 20,
+      "fp": 3,
+      "fn": 1,
+      "ignored": 1,
+      "f1": 0.9090909090909091
+    },
+    "45度": {
+      "tp": 35,
+      "fp": 4,
+      "fn": 3,
+      "ignored": 0,
+      "f1": 0.9090909090909091
+    },
+    "90度": {
+      "tp": 31,
+      "fp": 0,
+      "fn": 2,
+      "ignored": 2,
+      "f1": 0.96875
+    }
+  },
+  "by_video": {
+    "v000001": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000010": {
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "ignored": 1
+    },
+    "v000019": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000028": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 1,
+      "ignored": 0
+    },
+    "v000037": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000038": {
+      "tp": 6,
+      "fp": 3,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000047": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000057": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000066": {
+      "tp": 6,
+      "fp": 1,
+      "fn": 1,
+      "ignored": 0
+    },
+    "v000075": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000085": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000094": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 2,
+      "ignored": 0
+    },
+    "v000095": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000106": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 2,
+      "ignored": 0
+    },
+    "v000117": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 2
+    }
+  },
+  "accuracy": 69.67329545454545,
+  "local_fps": 33.1,
+  "effective_fps": 132.4,
+  "speed_score": 25,
+  "total_score": 94.67329545454545,
+  "limitations": "Public development score, not hidden-test estimate; official ignore matching is not published."
+}

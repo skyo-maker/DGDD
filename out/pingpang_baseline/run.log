@@ -1,0 +1,29 @@
+2026-09-24T20:31:48 [INFO] manifest=public_data\manifest.json videos=15 decoder=cpu solution=participant.solution:Solution
+2026-09-24T20:31:48 [ERROR] prepare 阶段失败
+Traceback (most recent call last):
+  File "D:\DGDD\participant\pingpang\core\runner.py", line 43, in _prepare
+    self.solution.prepare(ctx)
+  File "D:\DGDD\participant\pingpang\participant\solution.py", line 41, in prepare
+    model, how = load_or_build(
+                 ^^^^^^^^^^^^^^
+  File "D:\DGDD\participant\pingpang\core\trt.py", line 144, in load_or_build
+    ep = expected_engine_path(trt_cache, onnx_path)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\DGDD\participant\pingpang\core\trt.py", line 44, in expected_engine_path
+    import tensorrt as trt  # noqa: F401  仅取版本；失败由调用方处理
+    ^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'tensorrt'
+
+Traceback (most recent call last):
+  File "D:\DGDD\participant\pingpang\core\runner.py", line 43, in _prepare
+    self.solution.prepare(ctx)
+  File "D:\DGDD\participant\pingpang\participant\solution.py", line 41, in prepare
+    model, how = load_or_build(
+                 ^^^^^^^^^^^^^^
+  File "D:\DGDD\participant\pingpang\core\trt.py", line 144, in load_or_build
+    ep = expected_engine_path(trt_cache, onnx_path)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\DGDD\participant\pingpang\core\trt.py", line 44, in expected_engine_path
+    import tensorrt as trt  # noqa: F401  仅取版本；失败由调用方处理
+    ^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'tensorrt'
