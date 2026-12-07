@@ -1,5 +1,13 @@
 """Video-only table tennis contact detection for the official Solution contract."""
 from __future__ import annotations
+
+import os
+
+# NA01: Enforce strict offline execution before importing any ML libraries.
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
+os.environ.setdefault("ULTRALYTICS_OFFLINE", "1")
+os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
+
 from collections import defaultdict, deque
 from concurrent.futures import ThreadPoolExecutor
 import json
@@ -9,7 +17,8 @@ import numpy as np
 from core.types import Landing, RunContext, VideoMeta
 from .ball_detector import BallDetector
 from .event_logic import infer_events, vote_trajectory
-from .table_detector import TableDetector, refine_polygon
+from .table_detector import AdaptiveTableScheduler, DynamicTableTracker, TableDetector, refine_polygon
+from .trt_runtime import RingRoiBuffer, default_trt_cache_dir
 
 
 class Solution:
@@ -17,15 +26,20 @@ class Solution:
         base = Path(__file__).resolve().parent
         self.config = json.loads((base / 'configs' / 'inference.json').read_text(encoding='utf8'))
         from core.trt import load_or_build
-        # Keep precision consistent with development inference. FP32 has ample
-        # throughput at the requested fourfold performance conversion.
-        cache = Path(context.output_dir) / 'trt_cache' / 'fp32'
+        # NA02: Migrate trt_cache out of context.output_dir into /tmp for :ro compatibility.
+        cache = default_trt_cache_dir('fp32')
         ball, ball_backend = load_or_build(base / 'weights' / 'ball.onnx', cache,
                                           input_name='input', shape=(1, 9, 288, 512), fp16=False, log=print)
         table, table_backend = load_or_build(base / 'weights' / 'table.onnx', cache,
                                             input_name='input', shape=(1, 3, 192, 320), fp16=False, log=print)
         self.det = BallDetector(ball.infer, base / 'weights' / 'ball.onnx')
         self.table = TableDetector(table.infer)
+        self.table_tracker = DynamicTableTracker()
+        self.table_scheduler = AdaptiveTableScheduler(
+            static_interval=int(self.config.get('table_interval', 10)),
+            dynamic_interval=2,
+        )
+        self.roi_buffer = RingRoiBuffer(capacity=128, roi_size=192)
         self.worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix='vision')
         dummy = np.zeros((288, 512, 3), np.uint8)
         self.worker.submit(self.det.infer_candidates, self.det.build_input(dummy)).result()
@@ -33,7 +47,7 @@ class Solution:
         context.info.update(backend=ball_backend, table_backend=table_backend,
                             event_method='temporal_vote_regularized_ballistics_v2',
                             geometry='trained_resnet18_fpn_table_roi',
-                            pipeline='single_gpu_worker_depth_3', config=self.config)
+                            pipeline='single_gpu_worker_depth_3_tmp_cache', config=self.config)
         self.pending = deque()
 
     def reset(self, video_meta: VideoMeta) -> None:
@@ -45,6 +59,9 @@ class Solution:
             except Exception:
                 pass
         self.det.reset()
+        self.table_tracker.reset()
+        self.table_scheduler.reset()
+        self.roi_buffer.clear()
         self.observations = defaultdict(list)
         self.table_observations = []
         self.table_images = []
@@ -55,7 +72,7 @@ class Solution:
         self.last_input_fid = fid
         inp = self.det.build_input(frame_rgb)
         self.pending.append(('ball', fid, self.worker.submit(self.det.infer_candidates, inp)))
-        if fid % int(self.config['table_interval']) == 0:
+        if self.table_scheduler.should_run(fid):
             table_inp = self.table.prepare(frame_rgb)
             self.pending.append(('table', fid, self.worker.submit(self.table.detect, table_inp)))
         if fid <= 60 and fid % 10 == 0:
@@ -68,7 +85,9 @@ class Solution:
         kind, fid, future = self.pending.popleft()
         value = future.result()
         if kind == 'table':
-            self.table_observations.append((fid, value))
+            self.table_scheduler.observe(value)
+            smoothed = self.table_tracker.update(fid, value)
+            self.table_observations.append((fid, smoothed))
         else:
             for channel, candidates in enumerate(value):
                 self.observations[fid - 2 + channel].append((channel, candidates))
@@ -83,7 +102,10 @@ class Solution:
         while self.pending:
             self._collect_one()
         points = vote_trajectory(self.observations, video_meta.n_frames)
+        # NA17: Support dynamic camera by falling back to all valid observations if initial <=60 empty.
         initial = [b for f, b in self.table_observations if f <= 60 and b is not None]
+        if not initial:
+            initial = [b for _, b in self.table_observations if b is not None]
         box = np.median(initial, axis=0) if initial else None
         polygon = refine_polygon(self.table_images, box)
         events = infer_events(points, 1920, 1080, video_meta.n_frames,
@@ -92,4 +114,5 @@ class Solution:
                           float(e.y * video_meta.height / 1080)) for e in events]
         self.observations.clear()
         self.table_images.clear()
+        self.roi_buffer.clear()
         return result

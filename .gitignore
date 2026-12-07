@@ -1,5 +1,8 @@
 __pycache__/
 *.py[cod]
+/pp_train_data/
+/out/**/best.pt
+/out/tracknetv5_fold0/tracknetv5.onnx
 
 # Local container image and generated packages.
 /sport-base_v1/

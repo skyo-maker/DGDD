@@ -1,0 +1,17 @@
+{
+  "schema": "dgdd_na03_profile_baseline_v1",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "providers": [
+    "CPUExecutionProvider"
+  ],
+  "videos_profiled": 3,
+  "total_frames": 419,
+  "timing_sec": {
+    "prepare_sec": 0.5352,
+    "decode_sec": 1.9282,
+    "infer_sec": 53.936,
+    "ms_per_frame_infer": 128.725,
+    "fps_infer": 7.77
+  },
+  "torch_peak_vram_mb": 0.0
+}
