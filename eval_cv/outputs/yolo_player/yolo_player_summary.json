@@ -1,0 +1,48 @@
+{
+  "pp_train_dir": "E:\\\u5b66\u4e60\\competition\\\u52a8\u611f\u5730\u5e26\\\u6750\u6599\\pp_train_data",
+  "n_videos_total": 154,
+  "n_frames_total": 23690,
+  "n_player_boxes_total": 52452,
+  "fold_stats": {
+    "0": {
+      "videos": 31,
+      "frames": 4521,
+      "player_boxes": 11071,
+      "table_boxes": 4521,
+      "ball_boxes": 4075
+    },
+    "1": {
+      "videos": 32,
+      "frames": 4836,
+      "player_boxes": 8907,
+      "table_boxes": 4371,
+      "ball_boxes": 4167
+    },
+    "2": {
+      "videos": 32,
+      "frames": 5310,
+      "player_boxes": 13063,
+      "table_boxes": 5299,
+      "ball_boxes": 4753
+    },
+    "3": {
+      "videos": 30,
+      "frames": 5128,
+      "player_boxes": 10191,
+      "table_boxes": 4344,
+      "ball_boxes": 4411
+    },
+    "4": {
+      "videos": 29,
+      "frames": 3895,
+      "player_boxes": 9220,
+      "table_boxes": 3847,
+      "ball_boxes": 3440
+    }
+  },
+  "summary_only": true,
+  "classes": {
+    "0": "player",
+    "1": "racket"
+  }
+}

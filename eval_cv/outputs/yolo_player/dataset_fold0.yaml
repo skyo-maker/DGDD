@@ -1,0 +1,7 @@
+# Zero-leakage NB07 YOLO11n/26n split fold 0
+path: E:/学习/competition/动感地带/DGDD-main/eval_cv/outputs/yolo_player
+train: splits/fold0_train.txt  # 123 videos
+val: splits/fold0_val.txt      # 31 videos
+names:
+  0: player
+  1: racket

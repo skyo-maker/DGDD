@@ -1,0 +1,313 @@
+{
+  "config": {
+    "fit_half_window": 2.5,
+    "use_adaptive_window": true,
+    "k_side_max": 2,
+    "max_side_span": 3.5,
+    "min_side_points": 2,
+    "min_total_points": 5,
+    "min_point_confidence": 0.65,
+    "use_wls_irls": false,
+    "use_loo_outlier": true,
+    "frame_round_mode": "round_delta",
+    "frame_round_delta": 0.15,
+    "use_viterbi_trajectory": false,
+    "use_static_distractor_map": true,
+    "use_dp_bridge": false,
+    "use_perspective_gravity": false,
+    "use_table_scale_norm": false,
+    "use_physical_time": true,
+    "use_asymmetric_curvature": false,
+    "use_dual_kink_bic": true,
+    "use_boundary_extrapolation": false,
+    "use_weak_impulse_rescue": false,
+    "use_serve_toss_guard": false,
+    "use_player_context": false,
+    "player_interval": 3,
+    "wrist_repulsion_thresh": 0.85,
+    "use_patch_verifier": false,
+    "use_shadow_channel": true,
+    "patch_size": 128,
+    "use_audio_verifier": false,
+    "audio_max_offset_ms": 50.0,
+    "audio_match_window_ms": 20.0,
+    "use_vectorized_fit": true,
+    "use_short_gap_inpaint": false,
+    "use_rally_grammar_hmm": true,
+    "use_grammar_half_rescue": false,
+    "use_invalid_subclassifier": false,
+    "use_wbf_1d": false,
+    "use_temporal_event_head": false,
+    "use_stacking_ensemble": false,
+    "use_glare_gate": false,
+    "use_shot_cut_reset": true,
+    "use_dead_ball_chunking": true,
+    "dead_ball_gap_frames": 20.0,
+    "spatial_align_mode": "contact",
+    "deterministic_seed": 42,
+    "gravity_regularization": 4.0,
+    "min_vertical_impulse": 15.0,
+    "max_fit_error": 6.0,
+    "polygon_margin": 20.0,
+    "table_interval": 20
+  },
+  "metrics_three_modes": {
+    "strict_ignore": {
+      "acc75": 71.4049,
+      "acc85": 80.9256,
+      "total_with_full_fps": 95.9256,
+      "by_angle": {
+        "0度": {
+          "tp": 20,
+          "fp": 1,
+          "fn": 1,
+          "ignored": 1,
+          "f1": 0.9524
+        },
+        "45度": {
+          "tp": 36,
+          "fp": 3,
+          "fn": 2,
+          "ignored": 0,
+          "f1": 0.9351
+        },
+        "90度": {
+          "tp": 31,
+          "fp": 0,
+          "fn": 2,
+          "ignored": 2,
+          "f1": 0.9688
+        }
+      }
+    },
+    "one_to_one_ignore": {
+      "acc75": 71.4049,
+      "acc85": 80.9256,
+      "total_with_full_fps": 95.9256,
+      "by_angle": {
+        "0度": {
+          "tp": 20,
+          "fp": 1,
+          "fn": 1,
+          "ignored": 1,
+          "f1": 0.9524
+        },
+        "45度": {
+          "tp": 36,
+          "fp": 3,
+          "fn": 2,
+          "ignored": 0,
+          "f1": 0.9351
+        },
+        "90度": {
+          "tp": 31,
+          "fp": 0,
+          "fn": 2,
+          "ignored": 2,
+          "f1": 0.9688
+        }
+      }
+    },
+    "no_ignore": {
+      "acc75": 70.1173,
+      "acc85": 79.4663,
+      "total_with_full_fps": 94.4663,
+      "by_angle": {
+        "0度": {
+          "tp": 20,
+          "fp": 2,
+          "fn": 1,
+          "ignored": 0,
+          "f1": 0.9302
+        },
+        "45度": {
+          "tp": 36,
+          "fp": 3,
+          "fn": 2,
+          "ignored": 0,
+          "f1": 0.9351
+        },
+        "90度": {
+          "tp": 31,
+          "fp": 2,
+          "fn": 2,
+          "ignored": 0,
+          "f1": 0.9394
+        }
+      }
+    }
+  },
+  "tp_error_stats": {
+    "0度": {
+      "tp": 20,
+      "frame_err_mean": -0.25,
+      "frame_err_hist": {
+        "-1": 7,
+        "0": 11,
+        "+1": 2
+      },
+      "pixel_err_median": 4.74
+    },
+    "45度": {
+      "tp": 36,
+      "frame_err_mean": 0.0,
+      "frame_err_hist": {
+        "-1": 1,
+        "0": 34,
+        "+1": 1
+      },
+      "pixel_err_median": 5.64
+    },
+    "90度": {
+      "tp": 31,
+      "frame_err_mean": 0.0323,
+      "frame_err_hist": {
+        "-1": 1,
+        "0": 28,
+        "+1": 2
+      },
+      "pixel_err_median": 4.43
+    }
+  },
+  "fn_total": 5,
+  "fp_total": 4,
+  "fn_waterfall": {
+    "weak_impulse_or_high_fit_err": 2,
+    "ball_missing_gap": 1,
+    "boundary_start_end": 1,
+    "low_conf_cliff_0.65": 1
+  },
+  "fp_waterfall": {
+    "racket_hit_or_serve_toss_visual_needed": 3,
+    "near_valid_false_boundary": 1
+  },
+  "fn_details": [
+    {
+      "angle": "0度",
+      "cause": "ball_missing_gap",
+      "video_id": "v000028",
+      "frame_id": 35,
+      "gt_xy": [
+        893.6,
+        600.7
+      ],
+      "near_raw_cnt": 5,
+      "near_ge_min_cnt": 5,
+      "near_clean_left_right": [
+        1,
+        3
+      ]
+    },
+    {
+      "angle": "45度",
+      "cause": "boundary_start_end",
+      "video_id": "v000066",
+      "frame_id": 2,
+      "gt_xy": [
+        1033.5,
+        570.9
+      ],
+      "near_raw_cnt": 4,
+      "near_ge_min_cnt": 4,
+      "near_clean_left_right": [
+        0,
+        3
+      ]
+    },
+    {
+      "angle": "45度",
+      "cause": "weak_impulse_or_high_fit_err",
+      "video_id": "v000094",
+      "frame_id": 79,
+      "gt_xy": [
+        787.5,
+        442.5
+      ],
+      "near_raw_cnt": 7,
+      "near_ge_min_cnt": 6,
+      "near_clean_left_right": [
+        3,
+        3
+      ]
+    },
+    {
+      "angle": "90度",
+      "cause": "low_conf_cliff_0.65",
+      "video_id": "v000106",
+      "frame_id": 7,
+      "gt_xy": [
+        1139.2,
+        486.6
+      ],
+      "near_raw_cnt": 5,
+      "near_ge_min_cnt": 4,
+      "near_clean_left_right": [
+        0,
+        3
+      ]
+    },
+    {
+      "angle": "90度",
+      "cause": "weak_impulse_or_high_fit_err",
+      "video_id": "v000106",
+      "frame_id": 158,
+      "gt_xy": [
+        1156.0,
+        450.6
+      ],
+      "near_raw_cnt": 7,
+      "near_ge_min_cnt": 7,
+      "near_clean_left_right": [
+        3,
+        3
+      ]
+    }
+  ],
+  "fp_details": [
+    {
+      "angle": "0度",
+      "cause": "racket_hit_or_serve_toss_visual_needed",
+      "video_id": "v000028",
+      "frame_id": 66,
+      "pred_xy": [
+        1014.1,
+        596.7
+      ]
+    },
+    {
+      "angle": "45度",
+      "cause": "racket_hit_or_serve_toss_visual_needed",
+      "video_id": "v000038",
+      "frame_id": 24,
+      "pred_xy": [
+        964.2,
+        465.8
+      ]
+    },
+    {
+      "angle": "45度",
+      "cause": "racket_hit_or_serve_toss_visual_needed",
+      "video_id": "v000038",
+      "frame_id": 53,
+      "pred_xy": [
+        883.0,
+        546.6
+      ]
+    },
+    {
+      "angle": "45度",
+      "cause": "near_valid_false_boundary",
+      "video_id": "v000066",
+      "frame_id": 24,
+      "pred_xy": [
+        989.3,
+        529.4
+      ],
+      "nearest_invalid": [
+        3,
+        56.7,
+        27
+      ]
+    }
+  ]
+}

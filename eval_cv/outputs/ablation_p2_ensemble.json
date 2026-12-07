@@ -1,0 +1,76 @@
+{
+  "nb28_sequence_oof": {
+    "device": "cuda",
+    "n_videos": 146,
+    "train_5fold_sec": 18.33,
+    "single_video_ms": 8.815,
+    "eventnet_oof_f1": 0.74647,
+    "eventnet_tp_fp_fn": "608/294/119",
+    "tdeed_oof_f1": 0.76638,
+    "tdeed_tp_fp_fn": "579/205/148",
+    "seq_blend_oof_f1": 0.76782,
+    "seq_blend_tp_fp_fn": "587/215/140"
+  },
+  "nb29_30_31_35_oof": {
+    "n_kinks": 8942,
+    "n_pos_bounces": 727,
+    "n_hard_neg_kinks": 8215,
+    "gbdt_backend": "hist_gbdt",
+    "branch_oof_auc": {
+      "physics": 0.86389,
+      "sequence_nb28": 0.95894,
+      "stacking_gbdt": 0.99633,
+      "stacking_mlp": 0.97177,
+      "stacking_blend_r1": 0.99397,
+      "stacking_blend_r2_hnm": 0.99415
+    },
+    "branch_oof_f1": {
+      "physics": 0.35684,
+      "sequence_nb28": 0.64369,
+      "stacking_blend_r1": 0.90007,
+      "stacking_blend_r2_hnm": 0.89916
+    },
+    "ece_calibration": {
+      "physics": {
+        "mean_T": 4.176,
+        "ece_before": 0.26112,
+        "ece_after": 0.32757,
+        "ece_reduction_pct": -25.45
+      },
+      "sequence": {
+        "mean_T": 0.97,
+        "ece_before": 0.05959,
+        "ece_after": 0.05925,
+        "ece_reduction_pct": 0.58
+      },
+      "stacking": {
+        "mean_T": 0.439,
+        "ece_before": 0.05846,
+        "ece_after": 0.01207,
+        "ece_reduction_pct": 79.34
+      }
+    },
+    "wbf_vs_stacking_video_events": {
+      "stacking_f1": 0.90551,
+      "stacking_tp_fp_fn": "666/78/61",
+      "wbf1d_f1": 0.90874,
+      "wbf1d_tp_fp_fn": "707/122/20"
+    },
+    "hnm_round2": {
+      "mined_hard_negatives": 171,
+      "oof_fp_round1": 82,
+      "oof_fp_round2": 59,
+      "fp_reduction_pct": 28.05,
+      "oof_f1_round1": 0.90007,
+      "oof_f1_round2": 0.89916
+    }
+  },
+  "public_wbf_check": {
+    "public_wbf_off_acc85": 80.9256,
+    "public_wbf_on_acc85": 80.9256,
+    "public_wbf_off_no_ignore": 79.4663,
+    "public_wbf_on_no_ignore": 79.4663,
+    "ms_off": 1303.01,
+    "ms_on": 1089.53
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "nb40_spatial_alignment": [
+    {
+      "mode": "contact",
+      "strict_acc85": 80.9256,
+      "no_ignore85": 79.4663,
+      "median_px_mean": 4.937
+    },
+    {
+      "mode": "blend",
+      "strict_acc85": 80.9256,
+      "no_ignore85": 79.4663,
+      "median_px_mean": 5.793
+    },
+    {
+      "mode": "quantized_frame",
+      "strict_acc85": 80.9256,
+      "no_ignore85": 79.4663,
+      "median_px_mean": 8.427
+    }
+  ],
+  "nb42_three_mode_sensitivity": [
+    {
+      "variant": "locked_hmm_margin20",
+      "strict_ignore": 80.9256,
+      "one_to_one_ignore": 80.9256,
+      "no_ignore": 79.4663,
+      "spread": 1.4593
+    },
+    {
+      "variant": "margin15",
+      "strict_ignore": 80.9256,
+      "one_to_one_ignore": 80.9256,
+      "no_ignore": 79.4663,
+      "spread": 1.4593
+    },
+    {
+      "variant": "margin25",
+      "strict_ignore": 80.9256,
+      "one_to_one_ignore": 80.9256,
+      "no_ignore": 79.4663,
+      "spread": 1.4593
+    },
+    {
+      "variant": "hmm_off",
+      "strict_ignore": 80.298,
+      "one_to_one_ignore": 80.298,
+      "no_ignore": 78.8672,
+      "spread": 1.4308
+    }
+  ],
+  "nb43_6_ood_stress": [
+    {
+      "scenario": "clean_reference",
+      "acc85": 80.9256,
+      "delta": 0.0,
+      "crashes": 0
+    },
+    {
+      "scenario": "1_fps50_vfr_resample",
+      "acc85": 77.319,
+      "delta": -3.6066,
+      "crashes": 0
+    },
+    {
+      "scenario": "2_low_light_jitter_conf_drop",
+      "acc85": 79.5763,
+      "delta": -1.3493,
+      "crashes": 0
+    },
+    {
+      "scenario": "3_contact_blackout_1f",
+      "acc85": 78.9016,
+      "delta": -2.024,
+      "crashes": 0
+    },
+    {
+      "scenario": "4_camera_pan50px_shake",
+      "acc85": 77.7787,
+      "delta": -3.1469,
+      "crashes": 0
+    },
+    {
+      "scenario": "5_table_color_shift_green_gray_purple_black",
+      "acc85": 80.9256,
+      "delta": 0.0,
+      "crashes": 0,
+      "min_shadow_score": 0.778
+    },
+    {
+      "scenario": "6_pip_static_distractor_nb11",
+      "acc85": 80.5285,
+      "delta": -0.3971,
+      "crashes": 0
+    }
+  ],
+  "nb46_freeze_gate": {
+    "strict_acc85": 80.9256,
+    "total_score_100": 95.9256,
+    "no_ignore85": 79.4663,
+    "event_stage_ms_15vid": 2037.78,
+    "event_stage_fps": 1035.0,
+    "byte_reproducible": true,
+    "hash_sha256_prefix": "2d28ee21f76417c6"
+  }
+}

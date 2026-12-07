@@ -1,0 +1,103 @@
+{
+  "exp_a_real_154_player_context": {
+    "n_videos": 154,
+    "doubles_videos": 125,
+    "total_frames": 23690,
+    "total_interpolated_player_boxes": 51718,
+    "court_side_switches": 0,
+    "profiles_locked": 464,
+    "left_handed_estimated": 235,
+    "elapsed_sec": 2.351,
+    "ms_per_video": 15.27,
+    "kinks_total": 2591,
+    "kinks_in_table": 869,
+    "kinks_outside_table": 1722,
+    "oof_player_context_auc": 0.99679,
+    "oof_player_context_f1": 0.9738,
+    "single_feature_abs_aucs": {
+      "wrist_repulsion_score": 0.5045,
+      "min_wrist_norm_dist": 0.5053,
+      "wrist_swing_accel_norm": 0.5332,
+      "min_toss_wrist_norm_dist": 0.5404,
+      "ball_to_racket_dist_norm": 0.5406,
+      "approach_dot": 0.6866,
+      "is_racket_hit_prob": 0.6927,
+      "min_torso_norm_dist": 0.5318,
+      "in_torso_bbox": 0.5583,
+      "torso_overlap_ratio": 0.5036,
+      "occlusion_passage_flag": 0.5568
+    },
+    "mean_wrist_repulsion_in_table": 0.6163,
+    "mean_wrist_repulsion_outside_table": 0.6021
+  },
+  "exp_b_gpu_shadow_channel_ablation": {
+    "without_shadow_ch6": {
+      "use_shadow_channel": false,
+      "val_auc": 1.0,
+      "val_f1": 1.0,
+      "train_sec": 7.398,
+      "val_batch_ms": 128.3,
+      "ms_per_candidate": 0.891,
+      "device": "cuda"
+    },
+    "with_shadow_ch6": {
+      "use_shadow_channel": true,
+      "val_auc": 1.0,
+      "val_f1": 1.0,
+      "train_sec": 6.204,
+      "val_batch_ms": 87.18,
+      "ms_per_candidate": 0.605,
+      "device": "cuda"
+    }
+  },
+  "exp_c_audio_dual_modal": {
+    "train_sec_cpu": 5.9,
+    "cpu_ms_per_120_patches": 12.05,
+    "cpu_ms_per_patch": 0.1004,
+    "clean_3cls_acc": 0.7083,
+    "degraded_3cls_acc": 0.9333,
+    "degraded_bounce_auc": 1.0,
+    "sync_gate_matrix": {
+      "sync_0ms_clean": {
+        "is_muted": false,
+        "reason": "synced",
+        "offset_ms": 5.0,
+        "sync_snr": 2527.18,
+        "zero_delta_all": false,
+        "mean_delta": 2.0
+      },
+      "sync_plus15ms_clean": {
+        "is_muted": false,
+        "reason": "synced",
+        "offset_ms": 20.0,
+        "sync_snr": 2866.96,
+        "zero_delta_all": false,
+        "mean_delta": 2.0
+      },
+      "sync_minus15ms_degraded": {
+        "is_muted": false,
+        "reason": "synced",
+        "offset_ms": 3.0,
+        "sync_snr": 57.36,
+        "zero_delta_all": false,
+        "mean_delta": 2.0
+      },
+      "desync_plus100ms": {
+        "is_muted": true,
+        "reason": "desync_exceeds_50ms",
+        "offset_ms": 105.0,
+        "sync_snr": 2526.64,
+        "zero_delta_all": true,
+        "mean_delta": 0.0
+      },
+      "desync_minus100ms": {
+        "is_muted": true,
+        "reason": "desync_exceeds_50ms",
+        "offset_ms": -95.0,
+        "sync_snr": 2391.8,
+        "zero_delta_all": true,
+        "mean_delta": 0.0
+      }
+    }
+  }
+}

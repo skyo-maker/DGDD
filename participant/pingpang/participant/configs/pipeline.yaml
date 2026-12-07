@@ -1,0 +1,60 @@
+# NB45: Declarative Atomic Plugin Pipeline Configuration (2D Baseline + 3D Hot-Plug Slots)
+schema_version: 1
+deterministic_seed: 42
+
+plugins:
+  viterbi_trajectory:
+    enabled: false
+    static_distractor_map: true
+  glare_gate:
+    enabled: false
+    min_glare_conf: 0.80
+  shot_boundary:
+    enabled: true
+    hist_thresh: 0.42
+    mad_thresh: 0.22
+  dead_ball_chunking:
+    enabled: true
+    max_gap_frames: 20.0
+  adaptive_window:
+    enabled: true
+    k_side_max: 2
+    max_side_span: 3.5
+  vectorized_ballistics:
+    enabled: true
+    use_loo_outlier: true
+    use_dual_kink_bic: true
+    use_physical_time: true
+    frame_round_mode: round_delta
+    frame_round_delta: 0.15
+  short_gap_inpaint:
+    enabled: false
+    max_gap: 5
+  player_context:
+    enabled: false
+    player_interval: 3
+    wrist_repulsion_thresh: 0.85
+  patch_verifier:
+    enabled: false
+    use_shadow_channel: true
+    patch_size: 128
+  audio_verifier:
+    enabled: false
+    max_offset_ms: 50.0
+    match_window_ms: 20.0
+  temporal_events:
+    enabled: false
+  wbf_1d:
+    enabled: false
+    max_dt: 1.5
+    max_dist_px: 35.0
+  rally_grammar:
+    enabled: true
+    use_half_rescue: false
+    use_invalid_subclassifier: false
+  spatial_alignment:
+    mode: contact
+  plugin_3d_lift:
+    enabled: false
+    table_length_cm: 274.0
+    table_width_cm: 152.5
