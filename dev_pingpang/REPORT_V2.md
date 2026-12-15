@@ -1,5 +1,7 @@
 # 乒乓球落点检测 V2：实现、实验与交付
 
+> 历史版本。当前工作树的比赛实现、85+15 验收与打包说明见 [V3 合并报告](REPORT_V3.md)。要复现本文的 V2 代码与命令，请使用提交 `6f575ae`。
+
 日期：2026-09-25。当前运行代码位于 `participant/pingpang/participant/`。本报告对应 `out/pingpang_v2/` 的完整公开集测试和 `out/pingpang_v2_runtime_overlay.zip` 覆盖包。
 
 ## 结果

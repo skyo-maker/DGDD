@@ -1,0 +1,178 @@
+{
+  "branch_final": {
+    "overrides": {},
+    "strict_ignore": {
+      "acc75": 71.4049,
+      "acc85": 80.9256,
+      "total_with_full_fps": 95.9256,
+      "by_angle": {
+        "0度": {
+          "tp": 20,
+          "fp": 1,
+          "fn": 1,
+          "ignored": 1,
+          "f1": 0.9524
+        },
+        "45度": {
+          "tp": 36,
+          "fp": 3,
+          "fn": 2,
+          "ignored": 0,
+          "f1": 0.9351
+        },
+        "90度": {
+          "tp": 31,
+          "fp": 0,
+          "fn": 2,
+          "ignored": 2,
+          "f1": 0.9688
+        }
+      }
+    }
+  },
+  "grammar_off": {
+    "overrides": {
+      "use_rally_grammar_hmm": false
+    },
+    "strict_ignore": {
+      "acc75": 70.8512,
+      "acc85": 80.298,
+      "total_with_full_fps": 95.298,
+      "by_angle": {
+        "0度": {
+          "tp": 20,
+          "fp": 2,
+          "fn": 1,
+          "ignored": 1,
+          "f1": 0.9302
+        },
+        "45度": {
+          "tp": 36,
+          "fp": 3,
+          "fn": 2,
+          "ignored": 0,
+          "f1": 0.9351
+        },
+        "90度": {
+          "tp": 31,
+          "fp": 0,
+          "fn": 2,
+          "ignored": 2,
+          "f1": 0.9688
+        }
+      }
+    }
+  },
+  "dual_off": {
+    "overrides": {
+      "use_dual_kink_bic": false
+    },
+    "strict_ignore": {
+      "acc75": 71.4049,
+      "acc85": 80.9256,
+      "total_with_full_fps": 95.9256,
+      "by_angle": {
+        "0度": {
+          "tp": 20,
+          "fp": 1,
+          "fn": 1,
+          "ignored": 1,
+          "f1": 0.9524
+        },
+        "45度": {
+          "tp": 36,
+          "fp": 3,
+          "fn": 2,
+          "ignored": 0,
+          "f1": 0.9351
+        },
+        "90度": {
+          "tp": 31,
+          "fp": 0,
+          "fn": 2,
+          "ignored": 2,
+          "f1": 0.9688
+        }
+      }
+    }
+  },
+  "guards_only": {
+    "overrides": {
+      "use_dual_kink_bic": false,
+      "use_loo_outlier": false,
+      "use_adaptive_window": false,
+      "frame_round_mode": "ceil",
+      "use_rally_grammar_hmm": false,
+      "use_dead_ball_chunking": false
+    },
+    "strict_ignore": {
+      "acc75": 70.8512,
+      "acc85": 80.298,
+      "total_with_full_fps": 95.298,
+      "by_angle": {
+        "0度": {
+          "tp": 20,
+          "fp": 2,
+          "fn": 1,
+          "ignored": 1,
+          "f1": 0.9302
+        },
+        "45度": {
+          "tp": 36,
+          "fp": 3,
+          "fn": 2,
+          "ignored": 0,
+          "f1": 0.9351
+        },
+        "90度": {
+          "tp": 31,
+          "fp": 0,
+          "fn": 2,
+          "ignored": 2,
+          "f1": 0.9688
+        }
+      }
+    }
+  },
+  "disable_guards": {
+    "overrides": {
+      "use_dual_kink_bic": false,
+      "use_loo_outlier": false,
+      "use_adaptive_window": false,
+      "frame_round_mode": "ceil",
+      "use_rally_grammar_hmm": false,
+      "use_dead_ball_chunking": false,
+      "outlier_max_deviation": 0,
+      "max_post_contact_vy": 1000000000.0,
+      "lateral_launch_max_vx": -1
+    },
+    "strict_ignore": {
+      "acc75": 69.6733,
+      "acc85": 78.9631,
+      "total_with_full_fps": 93.9631,
+      "by_angle": {
+        "0度": {
+          "tp": 20,
+          "fp": 3,
+          "fn": 1,
+          "ignored": 1,
+          "f1": 0.9091
+        },
+        "45度": {
+          "tp": 35,
+          "fp": 4,
+          "fn": 3,
+          "ignored": 0,
+          "f1": 0.9091
+        },
+        "90度": {
+          "tp": 31,
+          "fp": 0,
+          "fn": 2,
+          "ignored": 2,
+          "f1": 0.9688
+        }
+      }
+    }
+  }
+}

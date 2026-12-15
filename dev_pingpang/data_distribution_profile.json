@@ -1,0 +1,271 @@
+{
+  "schema": "dgdd_na07_distribution_profile_v1",
+  "dataset": {
+    "train_videos": 154,
+    "public_videos": 15,
+    "total_declared_frames": 23690,
+    "total_annotation_frames": 23690
+  },
+  "coverage": {
+    "ball_boxes_total": 20846,
+    "ball_frame_coverage": 0.8799,
+    "table_boxes_total": 22382,
+    "table_frame_coverage": 0.9448,
+    "player_boxes_total": 52452,
+    "label_totals": {
+      "player": 52452,
+      "referee": 10511,
+      "table": 22382,
+      "ball": 20846
+    }
+  },
+  "scales": {
+    "resolutions": {
+      "1280x720": 119,
+      "1266x720": 21,
+      "1920x1080": 14
+    },
+    "n_720p": 140,
+    "n_1080p": 14
+  },
+  "temporal": {
+    "nominal_fps_distribution": {
+      "25": 78,
+      "30": 45,
+      "29": 2,
+      "24": 5,
+      "60": 24
+    },
+    "vfr_video_count": 68,
+    "vfr_videos": [
+      "00_001",
+      "00_002",
+      "00_003",
+      "00_006",
+      "00_007",
+      "01_001",
+      "01_002",
+      "01_006",
+      "02_003",
+      "02_005",
+      "02_007",
+      "03_003",
+      "03_005",
+      "03_006",
+      "04_003",
+      "04_004",
+      "06_001",
+      "06_003",
+      "06_005",
+      "07_002",
+      "07_003",
+      "07_006",
+      "08_001",
+      "08_002",
+      "08_004",
+      "08_006",
+      "09_001",
+      "09_004",
+      "09_005",
+      "09_006",
+      "09_007",
+      "10_002",
+      "10_004",
+      "10_006",
+      "10_007",
+      "11_003",
+      "12_002",
+      "12_003",
+      "12_005",
+      "12_006",
+      "12_007",
+      "13_001",
+      "13_004",
+      "13_005",
+      "14_001",
+      "14_002",
+      "14_003",
+      "14_004",
+      "14_006",
+      "15_001",
+      "15_002",
+      "15_004",
+      "16_001",
+      "16_002",
+      "17_002",
+      "18_002",
+      "18_007",
+      "19_001",
+      "19_005",
+      "19_007",
+      "21_003",
+      "21_004",
+      "21_007",
+      "22_001",
+      "22_002",
+      "22_003",
+      "23_004",
+      "23_006"
+    ]
+  },
+  "anomalies_and_subsets": {
+    "doubles_or_crowded_count": 49,
+    "doubles_or_crowded_videos": [
+      "02_001",
+      "02_002",
+      "02_003",
+      "02_004",
+      "02_005",
+      "02_007",
+      "03_004",
+      "06_001",
+      "06_002",
+      "06_003",
+      "06_004",
+      "06_005",
+      "06_006",
+      "06_007",
+      "08_001",
+      "08_002",
+      "08_003",
+      "08_004",
+      "08_005",
+      "08_006",
+      "08_007",
+      "09_007",
+      "10_001",
+      "10_002",
+      "10_003",
+      "10_004",
+      "10_005",
+      "10_006",
+      "10_007",
+      "11_001",
+      "11_002",
+      "11_003",
+      "11_004",
+      "11_005",
+      "12_001",
+      "12_002",
+      "12_003",
+      "12_004",
+      "12_005",
+      "12_006",
+      "12_007",
+      "12_008",
+      "13_002",
+      "21_001",
+      "21_002",
+      "21_003",
+      "21_005",
+      "21_006",
+      "21_007"
+    ],
+    "ball_multi_video_count": 0,
+    "ball_multi_top10": [],
+    "ball_missing_top10": [
+      {
+        "video_id": "21_004",
+        "missing_frames": 182,
+        "total_frames": 182
+      },
+      {
+        "video_id": "04_006",
+        "missing_frames": 171,
+        "total_frames": 171
+      },
+      {
+        "video_id": "07_004",
+        "missing_frames": 116,
+        "total_frames": 233
+      },
+      {
+        "video_id": "07_002",
+        "missing_frames": 79,
+        "total_frames": 127
+      },
+      {
+        "video_id": "02_005",
+        "missing_frames": 68,
+        "total_frames": 247
+      },
+      {
+        "video_id": "03_003",
+        "missing_frames": 62,
+        "total_frames": 62
+      },
+      {
+        "video_id": "05_001",
+        "missing_frames": 62,
+        "total_frames": 839
+      },
+      {
+        "video_id": "18_003",
+        "missing_frames": 50,
+        "total_frames": 226
+      },
+      {
+        "video_id": "17_001",
+        "missing_frames": 49,
+        "total_frames": 693
+      },
+      {
+        "video_id": "14_006",
+        "missing_frames": 48,
+        "total_frames": 158
+      }
+    ],
+    "table_missing_top10": [
+      {
+        "video_id": "02_005",
+        "missing_frames": 236,
+        "total_frames": 247
+      },
+      {
+        "video_id": "02_003",
+        "missing_frames": 159,
+        "total_frames": 180
+      },
+      {
+        "video_id": "04_004",
+        "missing_frames": 130,
+        "total_frames": 196
+      },
+      {
+        "video_id": "04_007",
+        "missing_frames": 120,
+        "total_frames": 266
+      },
+      {
+        "video_id": "02_004",
+        "missing_frames": 99,
+        "total_frames": 101
+      },
+      {
+        "video_id": "04_006",
+        "missing_frames": 92,
+        "total_frames": 171
+      },
+      {
+        "video_id": "02_002",
+        "missing_frames": 63,
+        "total_frames": 63
+      },
+      {
+        "video_id": "07_002",
+        "missing_frames": 61,
+        "total_frames": 127
+      },
+      {
+        "video_id": "02_001",
+        "missing_frames": 59,
+        "total_frames": 60
+      },
+      {
+        "video_id": "02_006",
+        "missing_frames": 56,
+        "total_frames": 57
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "archive": {
+    "name": "pingpang_v3_runtime_overlay.zip",
+    "bytes": 46743587,
+    "sha256": "cc7a85e75912a168b4c69851dc2c06a08808f86c4583bee57ed261262149bf73"
+  },
+  "files": {
+    "participant/pingpang/participant/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "participant/pingpang/participant/solution.py": {
+      "bytes": 5637,
+      "sha256": "bc109c4046c98caf6868d751851053dc1224fbd247eaf30e287f7d8a6d2f9003"
+    },
+    "participant/pingpang/participant/ball_detector.py": {
+      "bytes": 5039,
+      "sha256": "407432e3401559132ea1e9dd8117807fb477195fa36782ef95d391317842b2a2"
+    },
+    "participant/pingpang/participant/trajectory.py": {
+      "bytes": 2214,
+      "sha256": "222de519072f4fa4fb2e11da1e1ed1be1d5344811d9e302b0f7c8bacd02f8e4c"
+    },
+    "participant/pingpang/participant/ballistics.py": {
+      "bytes": 3998,
+      "sha256": "f9eaf299cc1a4b40710cbd721737e3860a83d37e9e25dc7ebe7157f6b0bbdb8f"
+    },
+    "participant/pingpang/participant/event_logic.py": {
+      "bytes": 5552,
+      "sha256": "0ff317097677761b3dc29731fd1c4c4462cf2f4c20259f347d5d6ad08710323b"
+    },
+    "participant/pingpang/participant/shot_boundary.py": {
+      "bytes": 712,
+      "sha256": "b01129828078daffb4e9c35243d2f4164bce7e4e5ae357d05328b9e464759d8f"
+    },
+    "participant/pingpang/participant/table_detector.py": {
+      "bytes": 3275,
+      "sha256": "6927b6e978df420013ae5d847674bac0ffca1c16b515c3a371ee141f772da535"
+    },
+    "participant/pingpang/participant/configs/inference.json": {
+      "bytes": 411,
+      "sha256": "878bd3eaac5cb57259c6bed1ea400e01c9341e54dc436274423b76da356b090b"
+    },
+    "participant/pingpang/participant/weights/ball.onnx": {
+      "bytes": 5318190,
+      "sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543"
+    },
+    "participant/pingpang/participant/weights/table.onnx": {
+      "bytes": 45094102,
+      "sha256": "6b960eb37a4d3fbd59e8e6bdc3a7c0e2f3820dd62b9585e83d71e577c3e476e2"
+    }
+  }
+}

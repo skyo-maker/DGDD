@@ -1,106 +1,126 @@
-"""Contact inference from temporally voted trajectories and table geometry.
-
-A contact is a downward discontinuity of vertical image velocity; perspective
-means it need not be a y maximum. A regularized shared quadratic term models
-smooth flight without inventing arbitrary curvature from five observations.
-"""
+"""Turn a voted ball trajectory into schema-valid table contacts for one shot."""
 from __future__ import annotations
+
+from collections import defaultdict
 from dataclasses import dataclass
-from math import ceil
+from functools import lru_cache
+import json
+from math import floor, hypot, isfinite, nextafter
+from pathlib import Path
+
 import cv2
 import numpy as np
+
 from core.types import Landing
+from .ballistics import fitted_contacts
 from .table_detector import local_box
+from .trajectory import BallPoint, clean_trajectory_outliers, vote_trajectory  # V2 public API
+
+
+@lru_cache(maxsize=1)
+def default_config():
+    path = Path(__file__).with_name('configs') / 'inference.json'
+    return json.loads(path.read_text(encoding='utf8'))
 
 
 @dataclass(frozen=True)
-class BallPoint:
-    frame_id: int
-    x: float
+class Contact:
+    time: float  # 25 FPS units in the current shot
+    x: float     # 1920 x 1080 reference plane
     y: float
-    confidence: float
+    score: float
+    half: int | None
 
 
-def vote_trajectory(observations, n_frames):
-    """Fuse spatial agreement of predictions for the same original frame."""
-    result = []
-    for fid in sorted(observations):
-        if not 0 <= fid < n_frames:
+def _table_half(x, y, box, polygon, horizontal_flight):
+    if polygon is not None:
+        corners = polygon.reshape(-1, 2)
+        box = (*corners.min(axis=0), *corners.max(axis=0))
+    if box is None:
+        return None  # No geometric evidence to reject two nearby bounces.
+    x1, y1, x2, y2 = box
+    if horizontal_flight or max(20., x2-x1) / max(20., y2-y1) >= 1.45:
+        return int(x > .5*(x1+x2))
+    return int(y < .5*(y1+y2))
+
+
+def _select_contacts(proposals, times, use_half_filter):
+    # Suppress candidates closer than 3 equivalent frames to a stronger fit.
+    suppressed = set()
+    peaks = []
+    for p in sorted(proposals, key=lambda p: -p.score):
+        tick = round(4*p.time)
+        if tick not in suppressed:
+            peaks.append(p)
+            suppressed.update(range(tick-11, tick+12))
+    kept = []
+    for p in sorted(peaks, key=lambda p: p.time):
+        if use_half_filter and kept and p.half is not None and p.half == kept[-1].half:
+            prev = kept[-1]
+            if 2 <= p.time-prev.time <= 7.5 and hypot(p.x-prev.x, p.y-prev.y) <= 170:
+                obs = times[times.searchsorted(prev.time-.5):times.searchsorted(p.time+.5, side='right')]
+                gap = max(np.diff(obs)) if len(obs) >= 2 else p.time-prev.time
+                if gap < 6:
+                    if p.score <= 1.75*prev.score:
+                        continue
+                    kept.pop()
+        kept.append(p)
+    return kept
+
+
+def sanitize_events(events, width, height, n_frames, scores=None):
+    """Reject invalid frames/nonfinite coordinates; keep strongest nearby event."""
+    kept = defaultdict(list)
+    ranked = events if scores is None else [ev for _, ev in sorted(
+        zip(scores, events), key=lambda pair: -pair[0])]
+    for ev in ranked:
+        if not (0 <= ev.frame_id < n_frames and isfinite(ev.x) and isfinite(ev.y)):
             continue
-        candidates = [(c, np.asarray(p)) for c, pp in sorted(observations[fid])
-                      for p in pp if p[2] > .55]
-        if not candidates:
+        x = min(max(0., ev.x), nextafter(float(width), 0.))
+        y = min(max(0., ev.y), nextafter(float(height), 0.))
+        if any(hypot(x-old.x, y-old.y) <= 50 for fid in range(ev.frame_id-1, ev.frame_id+2)
+               for old in kept.get(fid, ())):
             continue
-        options = []
-        for _, p in candidates:
-            near = [(c, q) for c, q in candidates if np.linalg.norm(p[:2] - q[:2]) < 22]
-            weights = np.asarray([(1.5 if c == 1 else 1) * q[2] for c, q in near])
-            pos = np.average([q[:2] for _, q in near], axis=0, weights=weights)
-            options.append((float(weights.sum()), pos, max(q[2] for _, q in near)))
-        _, pos, confidence = max(options, key=lambda item: item[0])
-        result.append(BallPoint(fid, float(pos[0]), float(pos[1]), float(confidence)))
-    return result
+        kept[ev.frame_id].append(Landing(ev.frame_id, x, y))
+    return [ev for fid in sorted(kept) for ev in kept[fid]]
 
 
 def infer_events(points, width, height, n_frames, table_observations=None,
-                 polygon=None, polygon_box=None, config=None):
-    """Return finite, unique events; geometry and thresholds use a 1080p plane."""
-    cfg = config or {}
-    window = float(cfg.get('fit_half_window', 2.5))
-    ridge = float(cfg.get('gravity_regularization', 4.0))
-    min_jump = float(cfg.get('min_vertical_impulse', 15.0))
-    max_error = float(cfg.get('max_fit_error', 6.0))
-    polygon_margin = float(cfg.get('polygon_margin', 20.0))
-    pts = np.asarray([(p.frame_id, p.x * 1920 / width, p.y * 1080 / height)
+                 polygon=None, polygon_box=None, config=None, fps=25.):
+    """Input points and returned landings use width x height; geometry uses 1080p."""
+    cfg = {**default_config(), **(config or {})}
+    if width <= 0 or height <= 0 or n_frames < 5:
+        return []
+    scale = 25. / fps if isfinite(fps) and fps > 0 else 1.
+    pts = np.asarray([(p.frame_id*scale, p.x*1920/width, p.y*1080/height)
                       for p in sorted(points, key=lambda p: p.frame_id)
-                      if p.confidence >= .65 and np.isfinite([p.x, p.y]).all()], dtype=float)
+                      if 0 <= p.frame_id < n_frames and p.confidence >= cfg['min_point_confidence']
+                      and isfinite(p.x) and isfinite(p.y) and isfinite(p.confidence)])
+    pts = clean_trajectory_outliers(pts, cfg['outlier_max_deviation'])
     if len(pts) < 5:
         return []
-    curvature = []
-    for a, b, c in zip(pts, pts[1:], pts[2:]):
-        if b[0] - a[0] == c[0] - b[0] == 1:
-            curvature.append(c[2] - 2 * b[2] + a[2])
-    gravity = max(.5, float(np.median(curvature)) / 2) if curvature else 1.5
-    raw = []
-    for t0 in np.arange(1, n_frames - 1, .25):
-        nearby = pts[np.abs(pts[:, 0] - t0) <= window]
-        t = nearby[:, 0] - t0
-        if len(t) < 5 or np.count_nonzero(t < 0) < 2 or np.count_nonzero(t > 0) < 2:
+    breaks = np.flatnonzero(np.diff(pts[:, 0]) > cfg['dead_ball_gap_frames']) + 1
+    events, scores = [], []
+    for chunk in np.split(pts, breaks):
+        if len(chunk) < 5:
             continue
-        design = np.column_stack([np.ones_like(t), t, np.maximum(t, 0), t * t])
-        augmented = np.vstack([design, [0, 0, 0, ridge]])
-        target = np.vstack([nearby[:, 1:], [0, ridge * gravity]])
-        fit = np.linalg.lstsq(augmented, target, rcond=None)[0]
-        vx, vy = fit[1]
-        dx, dy = fit[2]
-        jump = -dy
-        if jump < min_jump:
-            continue
-        error = float(np.sqrt(np.mean((design @ fit - nearby[:, 1:]) ** 2)))
-        if error > max_error or abs(dx) > .5 * jump:
-            continue
-        if not -.8 <= fit[3, 1] <= 6 or vy < -8:
-            continue
-        if vx * (vx + dx) < 0 and min(abs(vx), abs(vx + dx)) > 8:
-            continue
-        x, y = fit[0]
-        if not (np.isfinite([x, y]).all() and 0 <= x < 1920 and 0 <= y < 1080):
-            continue
-        box = local_box(table_observations, t0) if table_observations else None
-        if box is not None and not (box[0] - 20 <= x <= box[2] + 20 and
-                                    box[1] - 20 <= y <= box[3] + 20):
-            continue
-        if polygon is not None:
-            # A static color outline becomes invalid if the camera moves.
-            stable = box is None or polygon_box is None or np.max(np.abs(box - polygon_box)) <= 60
-            if stable and cv2.pointPolygonTest(polygon, (float(x), float(y)), True) < -polygon_margin:
+        speeds = np.median(np.abs(np.diff(chunk[:, 1:3], axis=0)), axis=0)
+        horizontal = len(chunk) >= 6 and speeds[0] > 1.8 * max(1., speeds[1])
+        proposals = []
+        for t, (x, y), score in fitted_contacts(chunk, (n_frames-1)*scale, cfg):
+            if not (0 <= x < 1920 and 0 <= y < 1080):
                 continue
-        raw.append((float(jump / (1 + error)), float(t0), float(x), float(y)))
-    chosen = []
-    for proposal in sorted(raw, key=lambda p: -p[0]):
-        if any(abs(proposal[1] - old[1]) < 3 for old in chosen):
-            continue
-        chosen.append(proposal)
-    return [Landing(int(ceil(t)), x * width / 1920, y * height / 1080)
-            for _, t, x, y in sorted(chosen, key=lambda p: p[1])
-            if 0 <= ceil(t) < n_frames]
+            box = local_box(table_observations, t/scale) if table_observations else None
+            if box is not None and not (box[0]-20 <= x <= box[2]+20 and box[1]-20 <= y <= box[3]+20):
+                continue
+            stable = box is None or polygon_box is None or np.max(np.abs(box-polygon_box)) <= 60
+            outline = polygon if stable else None
+            if outline is not None and cv2.pointPolygonTest(outline, (float(x), float(y)), True) < -cfg['polygon_margin']:
+                continue
+            half = _table_half(x, y, box, outline, horizontal)
+            proposals.append(Contact(t, x, y, score, half))
+        for p in _select_contacts(proposals, chunk[:, 0], cfg['use_same_half_filter']):
+            fid = floor(p.time/scale + cfg['frame_round_delta'] + .5)
+            events.append(Landing(fid, p.x * width/1920, p.y * height/1080))
+            scores.append(p.score)
+    return sanitize_events(events, width, height, n_frames, scores)

@@ -1,0 +1,127 @@
+{
+  "accuracy_85": 77.52018936229462,
+  "by_angle": {
+    "0\u5ea6": {
+      "tp": 20,
+      "fp": 4,
+      "fn": 1,
+      "ignored": 0,
+      "f1": 0.8888888888888888
+    },
+    "45\u5ea6": {
+      "tp": 34,
+      "fp": 4,
+      "fn": 4,
+      "ignored": 0,
+      "f1": 0.8947368421052632
+    },
+    "90\u5ea6": {
+      "tp": 30,
+      "fp": 0,
+      "fn": 3,
+      "ignored": 2,
+      "f1": 0.9523809523809523
+    }
+  },
+  "by_video": {
+    "v000001": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000010": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000019": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000028": {
+      "tp": 1,
+      "fp": 3,
+      "fn": 1,
+      "ignored": 0
+    },
+    "v000037": {
+      "tp": 4,
+      "fp": 1,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000038": {
+      "tp": 5,
+      "fp": 2,
+      "fn": 1,
+      "ignored": 0
+    },
+    "v000047": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000057": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000066": {
+      "tp": 5,
+      "fp": 2,
+      "fn": 2,
+      "ignored": 0
+    },
+    "v000075": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000085": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000094": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "ignored": 0
+    },
+    "v000095": {
+      "tp": 14,
+      "fp": 0,
+      "fn": 1,
+      "ignored": 1
+    },
+    "v000106": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 2,
+      "ignored": 0
+    },
+    "v000117": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 1
+    }
+  },
+  "transform": "horizontal_mirror",
+  "ignore_sensitivity_85": {
+    "one_to_one": 77.52018936229462,
+    "none": 76.68990853201379
+  },
+  "infer_fps": 32.6,
+  "clears_local_speed_gate": true,
+  "conditional_total": 92.52018936229462,
+  "prediction_sha256": "e1c72d96fb55b19d4f000f0bde20230f51c9ec2d3a9064879d5d3e6a03c83f5b"
+}

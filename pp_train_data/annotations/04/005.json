@@ -1,0 +1,1096 @@
+{
+  "video_id": "04_005",
+  "video_path": "rallies_videos/04/005.mp4",
+  "frame_width": 1280,
+  "frame_height": 720,
+  "num_frames": 142,
+  "frames": [
+    {
+      "frame_id": 0,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[650.0, 239.0, 877.0, 586.5], [331.75, 260.5, 514.5, 440.5]]},
+        {"label": "ball", "bbox_xyxy": [[345.22, 321.88, 353.22, 329.88]]}
+      ]
+    },
+    {
+      "frame_id": 1,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[650.0, 239.0, 877.0, 586.5], [331.75, 260.5, 514.5, 440.5]]},
+        {"label": "ball", "bbox_xyxy": [[344.99, 321.88, 352.99, 329.88]]}
+      ]
+    },
+    {
+      "frame_id": 2,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[650.5, 239.5, 877.0, 586.5]]},
+        {"label": "ball", "bbox_xyxy": [[344.75, 323.36, 352.75, 331.36]]}
+      ]
+    },
+    {
+      "frame_id": 3,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[650.5, 238.0, 877.0, 586.0]]},
+        {"label": "table", "bbox_xyxy": [[285.25, 331.0, 736.5, 366.5]]},
+        {"label": "ball", "bbox_xyxy": [[344.75, 321.47, 352.75, 329.47]]}
+      ]
+    },
+    {
+      "frame_id": 4,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[651.0, 237.5, 877.0, 585.5]]},
+        {"label": "table", "bbox_xyxy": [[295.0, 331.5, 750.0, 367.0]]},
+        {"label": "ball", "bbox_xyxy": [[344.87, 321.35, 352.87, 329.35]]}
+      ]
+    },
+    {
+      "frame_id": 5,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[651.0, 237.5, 877.0, 586.0]]},
+        {"label": "table", "bbox_xyxy": [[290.25, 331.5, 754.0, 367.0]]},
+        {"label": "ball", "bbox_xyxy": [[345.81, 322.53, 353.81, 330.53]]}
+      ]
+    },
+    {
+      "frame_id": 6,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[651.0, 236.0, 877.0, 585.5]]},
+        {"label": "table", "bbox_xyxy": [[300.75, 332.0, 783.5, 364.5]]},
+        {"label": "ball", "bbox_xyxy": [[345.46, 322.41, 353.46, 330.41]]}
+      ]
+    },
+    {
+      "frame_id": 7,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[650.5, 235.5, 877.0, 586.5]]},
+        {"label": "table", "bbox_xyxy": [[286.0, 331.5, 757.0, 367.0]]},
+        {"label": "ball", "bbox_xyxy": [[344.4, 321.82, 352.4, 329.82]]}
+      ]
+    },
+    {
+      "frame_id": 8,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[650.0, 234.5, 877.5, 586.5]]},
+        {"label": "table", "bbox_xyxy": [[295.5, 331.5, 746.5, 366.5]]},
+        {"label": "ball", "bbox_xyxy": [[344.4, 321.82, 352.4, 329.82]]}
+      ]
+    },
+    {
+      "frame_id": 9,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[650.5, 234.0, 877.0, 586.0]]},
+        {"label": "ball", "bbox_xyxy": [[344.87, 321.71, 352.87, 329.71]]}
+      ]
+    },
+    {
+      "frame_id": 10,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[650.0, 232.5, 876.0, 585.5]]},
+        {"label": "ball", "bbox_xyxy": [[345.58, 321.35, 353.58, 329.35]]}
+      ]
+    },
+    {
+      "frame_id": 11,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[651.0, 233.5, 877.5, 585.5], [333.5, 259.5, 519.0, 442.0]]},
+        {"label": "ball", "bbox_xyxy": [[345.58, 321.35, 353.58, 329.35]]}
+      ]
+    },
+    {
+      "frame_id": 12,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[651.0, 233.0, 878.5, 586.0], [334.5, 260.0, 521.0, 442.0]]},
+        {"label": "ball", "bbox_xyxy": [[345.58, 321.35, 353.58, 329.35]]}
+      ]
+    },
+    {
+      "frame_id": 13,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[651.0, 232.0, 878.5, 585.5], [334.5, 259.5, 521.5, 440.0]]},
+        {"label": "ball", "bbox_xyxy": [[346.52, 321.47, 354.52, 329.47]]}
+      ]
+    },
+    {
+      "frame_id": 14,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[651.0, 232.0, 878.5, 586.0], [335.25, 260.0, 520.5, 438.5]]},
+        {"label": "table", "bbox_xyxy": [[315.5, 332.0, 724.0, 365.5]]},
+        {"label": "ball", "bbox_xyxy": [[347.82, 321.12, 355.82, 329.12]]}
+      ]
+    },
+    {
+      "frame_id": 15,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[651.0, 231.25, 879.0, 586.0], [335.25, 260.0, 519.5, 444.0]]},
+        {"label": "table", "bbox_xyxy": [[317.0, 332.0, 733.0, 366.0]]},
+        {"label": "ball", "bbox_xyxy": [[347.93, 321.47, 355.93, 329.47]]}
+      ]
+    },
+    {
+      "frame_id": 16,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[651.0, 230.25, 879.5, 585.5], [335.0, 259.5, 519.5, 442.5]]},
+        {"label": "table", "bbox_xyxy": [[314.25, 332.0, 726.0, 365.5]]},
+        {"label": "ball", "bbox_xyxy": [[347.93, 321.47, 355.93, 329.47]]}
+      ]
+    },
+    {
+      "frame_id": 17,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[652.0, 229.25, 879.5, 585.0], [336.25, 258.5, 519.0, 443.5]]},
+        {"label": "table", "bbox_xyxy": [[302.75, 331.5, 724.5, 365.5]]},
+        {"label": "ball", "bbox_xyxy": [[347.93, 321.47, 355.93, 329.47]]}
+      ]
+    },
+    {
+      "frame_id": 18,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[651.5, 228.5, 879.0, 585.0], [336.25, 258.0, 519.5, 442.5]]},
+        {"label": "table", "bbox_xyxy": [[308.5, 331.5, 732.0, 365.5]]},
+        {"label": "ball", "bbox_xyxy": [[348.2, 321.7, 356.2, 329.7]]}
+      ]
+    },
+    {
+      "frame_id": 19,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[651.0, 227.25, 878.5, 585.0], [336.0, 258.0, 519.0, 445.0]]},
+        {"label": "table", "bbox_xyxy": [[311.5, 331.5, 732.0, 365.0]]},
+        {"label": "ball", "bbox_xyxy": [[348.18, 321.66, 356.18, 329.66]]}
+      ]
+    },
+    {
+      "frame_id": 20,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[651.0, 226.5, 878.5, 585.0], [336.25, 257.0, 518.5, 440.5]]},
+        {"label": "table", "bbox_xyxy": [[307.5, 330.5, 724.0, 365.0]]},
+        {"label": "ball", "bbox_xyxy": [[347.68, 320.76, 355.68, 328.76]]}
+      ]
+    },
+    {
+      "frame_id": 21,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[651.5, 226.25, 877.5, 584.5]]},
+        {"label": "table", "bbox_xyxy": [[302.5, 329.0, 734.0, 365.0]]},
+        {"label": "ball", "bbox_xyxy": [[347.68, 320.76, 355.68, 328.76]]}
+      ]
+    },
+    {
+      "frame_id": 22,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[651.5, 225.5, 877.0, 584.5]]},
+        {"label": "table", "bbox_xyxy": [[296.25, 329.0, 727.5, 365.0]]},
+        {"label": "ball", "bbox_xyxy": [[346.2, 320.6, 354.2, 328.6]]}
+      ]
+    },
+    {
+      "frame_id": 23,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[651.0, 224.75, 877.0, 584.0]]},
+        {"label": "table", "bbox_xyxy": [[290.75, 329.0, 720.5, 364.5]]},
+        {"label": "ball", "bbox_xyxy": [[346.07, 320.07, 354.07, 328.07]]}
+      ]
+    },
+    {
+      "frame_id": 24,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[651.0, 224.75, 876.5, 583.5]]},
+        {"label": "ball", "bbox_xyxy": [[345.67, 319.07, 353.67, 327.07]]}
+      ]
+    },
+    {
+      "frame_id": 25,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[650.5, 223.75, 877.0, 583.5]]},
+        {"label": "ball", "bbox_xyxy": [[345.07, 317.77, 353.07, 325.77]]}
+      ]
+    },
+    {
+      "frame_id": 26,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[650.5, 223.0, 876.5, 583.5]]},
+        {"label": "ball", "bbox_xyxy": [[345.07, 317.37, 353.07, 325.37]]}
+      ]
+    },
+    {
+      "frame_id": 27,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[650.5, 222.0, 877.0, 583.5]]},
+        {"label": "ball", "bbox_xyxy": [[345.77, 311.87, 353.77, 319.87]]}
+      ]
+    },
+    {
+      "frame_id": 28,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[650.5, 221.25, 877.5, 584.0]]},
+        {"label": "ball", "bbox_xyxy": [[345.67, 302.87, 353.67, 310.87]]}
+      ]
+    },
+    {
+      "frame_id": 29,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[650.0, 220.0, 877.0, 584.5]]},
+        {"label": "table", "bbox_xyxy": [[270.25, 328.5, 743.0, 364.0]]},
+        {"label": "ball", "bbox_xyxy": [[346.8, 289.4, 354.8, 297.4]]}
+      ]
+    },
+    {
+      "frame_id": 30,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[649.5, 218.75, 876.5, 584.0]]},
+        {"label": "table", "bbox_xyxy": [[269.25, 328.0, 745.5, 363.5]]}
+      ]
+    },
+    {
+      "frame_id": 31,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[650.0, 217.75, 876.5, 584.0]]},
+        {"label": "table", "bbox_xyxy": [[270.75, 328.5, 748.0, 363.5]]}
+      ]
+    },
+    {
+      "frame_id": 32,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[650.0, 216.5, 877.0, 584.0]]},
+        {"label": "table", "bbox_xyxy": [[267.0, 328.0, 747.5, 363.5]]}
+      ]
+    },
+    {
+      "frame_id": 33,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[650.0, 213.25, 876.5, 584.0]]},
+        {"label": "table", "bbox_xyxy": [[268.0, 328.0, 748.0, 363.0]]}
+      ]
+    },
+    {
+      "frame_id": 34,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[650.0, 210.25, 876.0, 583.5], [350.75, 230.5, 516.0, 402.0]]},
+        {"label": "table", "bbox_xyxy": [[262.5, 328.0, 764.0, 363.0]]},
+        {"label": "ball", "bbox_xyxy": [[370.67, 232.77, 373.67, 235.77]]}
+      ]
+    },
+    {
+      "frame_id": 35,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[650.0, 204.5, 876.5, 583.5]]},
+        {"label": "table", "bbox_xyxy": [[264.75, 328.0, 772.0, 363.0]]},
+        {"label": "ball", "bbox_xyxy": [[374.12, 228.42, 377.12, 231.42]]}
+      ]
+    },
+    {
+      "frame_id": 36,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[650.0, 199.0, 876.5, 583.5]]},
+        {"label": "table", "bbox_xyxy": [[265.75, 328.0, 789.5, 363.0]]},
+        {"label": "ball", "bbox_xyxy": [[380.87, 224.47, 383.87, 227.47]]}
+      ]
+    },
+    {
+      "frame_id": 37,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[650.0, 192.0, 876.5, 583.5], [358.25, 222.5, 513.5, 403.5]]},
+        {"label": "table", "bbox_xyxy": [[264.5, 328.0, 792.5, 363.0]]},
+        {"label": "ball", "bbox_xyxy": [[384.17, 222.97, 387.17, 225.97]]}
+      ]
+    },
+    {
+      "frame_id": 38,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[649.5, 185.5, 877.0, 584.0], [360.75, 222.25, 514.0, 405.5]]},
+        {"label": "table", "bbox_xyxy": [[261.0, 328.5, 813.0, 363.0]]},
+        {"label": "ball", "bbox_xyxy": [[386.57, 220.67, 394.57, 228.67]]}
+      ]
+    },
+    {
+      "frame_id": 39,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[649.5, 178.5, 877.5, 583.5], [366.0, 222.0, 517.5, 403.5]]},
+        {"label": "table", "bbox_xyxy": [[262.75, 328.0, 804.5, 363.0]]},
+        {"label": "ball", "bbox_xyxy": [[390.47, 221.87, 398.47, 229.87]]}
+      ]
+    },
+    {
+      "frame_id": 40,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[649.0, 171.0, 877.0, 581.5]]},
+        {"label": "table", "bbox_xyxy": [[262.75, 328.0, 799.0, 363.0]]},
+        {"label": "ball", "bbox_xyxy": [[394.97, 223.87, 402.97, 231.87]]}
+      ]
+    },
+    {
+      "frame_id": 41,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[648.5, 166.5, 877.0, 581.0]]},
+        {"label": "table", "bbox_xyxy": [[263.5, 328.5, 799.0, 363.0]]},
+        {"label": "ball", "bbox_xyxy": [[399.27, 228.57, 407.27, 236.57]]}
+      ]
+    },
+    {
+      "frame_id": 42,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[648.0, 161.25, 876.5, 579.5]]},
+        {"label": "table", "bbox_xyxy": [[263.75, 329.5, 789.5, 362.5]]},
+        {"label": "ball", "bbox_xyxy": [[405.47, 237.27, 408.47, 240.27]]}
+      ]
+    },
+    {
+      "frame_id": 43,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[648.0, 156.0, 876.5, 578.5]]},
+        {"label": "table", "bbox_xyxy": [[269.75, 329.5, 781.0, 362.5]]},
+        {"label": "ball", "bbox_xyxy": [[410.27, 245.47, 413.67, 248.87]]}
+      ]
+    },
+    {
+      "frame_id": 44,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[648.5, 154.25, 876.0, 578.5]]},
+        {"label": "table", "bbox_xyxy": [[272.0, 329.0, 775.5, 362.5]]},
+        {"label": "ball", "bbox_xyxy": [[414.35, 253.7, 417.35, 256.7]]}
+      ]
+    },
+    {
+      "frame_id": 45,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[648.5, 152.5, 875.5, 577.5]]},
+        {"label": "table", "bbox_xyxy": [[270.25, 329.0, 773.5, 362.5]]},
+        {"label": "ball", "bbox_xyxy": [[418.01, 264.56, 422.03, 268.58]]}
+      ]
+    },
+    {
+      "frame_id": 46,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[648.0, 151.25, 874.5, 577.5]]},
+        {"label": "ball", "bbox_xyxy": [[420.55, 276.1, 424.19, 279.74]]}
+      ]
+    },
+    {
+      "frame_id": 47,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[647.5, 150.0, 873.0, 577.0]]},
+        {"label": "ball", "bbox_xyxy": [[426.92, 286.67, 429.92, 289.67]]}
+      ]
+    },
+    {
+      "frame_id": 48,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[647.5, 147.25, 868.5, 576.5]]},
+        {"label": "table", "bbox_xyxy": [[290.25, 328.0, 780.0, 360.5]]},
+        {"label": "ball", "bbox_xyxy": [[433.37, 294.87, 436.37, 297.87]]}
+      ]
+    },
+    {
+      "frame_id": 49,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[647.0, 145.5, 857.0, 576.5]]},
+        {"label": "ball", "bbox_xyxy": [[440.47, 305.12, 443.47, 308.12]]}
+      ]
+    },
+    {
+      "frame_id": 50,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[646.5, 144.75, 848.0, 575.0]]},
+        {"label": "ball", "bbox_xyxy": [[446.8, 316.2, 449.8, 319.2]]}
+      ]
+    },
+    {
+      "frame_id": 51,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[643.5, 145.5, 838.0, 573.5]]},
+        {"label": "table", "bbox_xyxy": [[279.0, 329.0, 764.5, 361.0]]},
+        {"label": "ball", "bbox_xyxy": [[453.02, 322.52, 456.02, 325.52]]}
+      ]
+    },
+    {
+      "frame_id": 52,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[634.0, 147.75, 833.5, 573.5], [391.5, 239.0, 554.5, 401.5]]},
+        {"label": "table", "bbox_xyxy": [[285.25, 330.0, 763.5, 361.0]]},
+        {"label": "ball", "bbox_xyxy": [[459.22, 314.37, 462.22, 317.37]]}
+      ]
+    },
+    {
+      "frame_id": 53,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[614.0, 151.75, 834.0, 570.5], [392.5, 236.5, 564.0, 400.5]]},
+        {"label": "ball", "bbox_xyxy": [[464.82, 308.57, 467.82, 311.57]]}
+      ]
+    },
+    {
+      "frame_id": 54,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[590.5, 156.25, 834.5, 572.5]]},
+        {"label": "table", "bbox_xyxy": [[285.25, 330.0, 759.5, 360.5]]},
+        {"label": "ball", "bbox_xyxy": [[470.62, 303.67, 473.62, 306.67]]}
+      ]
+    },
+    {
+      "frame_id": 55,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[574.5, 163.25, 834.5, 574.5]]},
+        {"label": "table", "bbox_xyxy": [[292.75, 329.5, 768.5, 360.5]]},
+        {"label": "ball", "bbox_xyxy": [[476.37, 299.97, 479.37, 302.97]]}
+      ]
+    },
+    {
+      "frame_id": 56,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[567.0, 168.0, 834.5, 581.5]]},
+        {"label": "table", "bbox_xyxy": [[291.0, 329.0, 768.0, 360.5]]},
+        {"label": "ball", "bbox_xyxy": [[483.12, 297.07, 486.12, 300.07]]}
+      ]
+    },
+    {
+      "frame_id": 57,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[567.0, 175.25, 834.5, 584.0], [391.25, 211.25, 576.0, 443.0]]},
+        {"label": "table", "bbox_xyxy": [[285.75, 328.5, 768.5, 360.5]]},
+        {"label": "ball", "bbox_xyxy": [[489.62, 296.87, 492.62, 299.87]]}
+      ]
+    },
+    {
+      "frame_id": 58,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[565.0, 181.0, 834.0, 584.5], [395.75, 203.0, 557.0, 429.0]]},
+        {"label": "table", "bbox_xyxy": [[284.75, 329.0, 773.5, 360.5]]},
+        {"label": "ball", "bbox_xyxy": [[495.92, 297.22, 498.92, 300.22]]}
+      ]
+    },
+    {
+      "frame_id": 59,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[563.5, 185.25, 832.5, 583.0], [388.75, 198.0, 559.0, 431.0]]},
+        {"label": "table", "bbox_xyxy": [[292.0, 328.5, 769.5, 360.5]]},
+        {"label": "ball", "bbox_xyxy": [[503.42, 300.02, 506.42, 303.02]]}
+      ]
+    },
+    {
+      "frame_id": 60,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[563.0, 190.0, 832.5, 583.0], [393.5, 193.0, 542.5, 427.5]]},
+        {"label": "table", "bbox_xyxy": [[298.25, 328.0, 762.0, 360.0]]},
+        {"label": "ball", "bbox_xyxy": [[510.16, 304.31, 513.74, 307.89]]}
+      ]
+    },
+    {
+      "frame_id": 61,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[562.5, 193.5, 832.0, 583.5], [397.25, 187.5, 544.5, 435.5]]},
+        {"label": "table", "bbox_xyxy": [[286.25, 328.0, 752.0, 360.0]]},
+        {"label": "ball", "bbox_xyxy": [[517.21, 311.31, 520.33, 314.43]]}
+      ]
+    },
+    {
+      "frame_id": 62,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[561.0, 195.0, 830.5, 583.5], [390.0, 184.5, 534.5, 446.5]]},
+        {"label": "table", "bbox_xyxy": [[292.75, 327.0, 740.0, 360.0]]},
+        {"label": "ball", "bbox_xyxy": [[523.88, 319.08, 527.46, 322.66]]}
+      ]
+    },
+    {
+      "frame_id": 63,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[554.5, 194.75, 829.5, 583.0], [380.75, 184.25, 528.0, 450.0]]},
+        {"label": "table", "bbox_xyxy": [[284.5, 328.5, 739.0, 360.5]]},
+        {"label": "ball", "bbox_xyxy": [[532.03, 329.38, 536.21, 333.56]]}
+      ]
+    },
+    {
+      "frame_id": 64,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[545.0, 197.0, 826.5, 583.0], [371.5, 185.75, 527.0, 447.5]]},
+        {"label": "table", "bbox_xyxy": [[274.5, 328.5, 758.0, 360.0]]},
+        {"label": "ball", "bbox_xyxy": [[541.42, 342.27, 544.42, 345.27]]}
+      ]
+    },
+    {
+      "frame_id": 65,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[538.0, 199.25, 826.5, 582.5], [366.5, 188.0, 525.5, 441.5]]},
+        {"label": "table", "bbox_xyxy": [[287.0, 327.0, 784.5, 359.0]]},
+        {"label": "ball", "bbox_xyxy": [[547.83, 332.23, 552.07, 336.47]]}
+      ]
+    },
+    {
+      "frame_id": 66,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[532.0, 203.5, 832.0, 583.0], [372.25, 190.25, 525.5, 443.0]]},
+        {"label": "table", "bbox_xyxy": [[282.25, 328.0, 782.5, 358.5]]},
+        {"label": "ball", "bbox_xyxy": [[555.3, 325.25, 558.3, 328.25]]}
+      ]
+    },
+    {
+      "frame_id": 67,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[528.5, 211.25, 838.5, 583.0], [371.5, 195.75, 521.0, 431.0]]},
+        {"label": "table", "bbox_xyxy": [[305.25, 327.5, 783.0, 359.0]]},
+        {"label": "ball", "bbox_xyxy": [[563.02, 319.87, 566.02, 322.87]]}
+      ]
+    },
+    {
+      "frame_id": 68,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[527.5, 215.25, 848.0, 582.5], [363.75, 197.5, 518.5, 428.0]]},
+        {"label": "ball", "bbox_xyxy": [[567.67, 316.67, 570.67, 319.67]]}
+      ]
+    },
+    {
+      "frame_id": 69,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[526.5, 217.25, 853.0, 582.5], [342.5, 200.0, 516.5, 435.0]]}
+      ]
+    },
+    {
+      "frame_id": 70,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[530.0, 215.5, 860.0, 583.0], [338.25, 201.5, 511.5, 430.0]]},
+        {"label": "ball", "bbox_xyxy": [[561.32, 299.82, 564.82, 303.32]]}
+      ]
+    },
+    {
+      "frame_id": 71,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[536.0, 211.25, 865.0, 583.5], [336.0, 202.25, 510.25, 425.5], [1161.0, 212.75, 1279.0, 372.0]]},
+        {"label": "ball", "bbox_xyxy": [[550.12, 290.77, 554.02, 294.67]]}
+      ]
+    },
+    {
+      "frame_id": 72,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[551.0, 205.0, 869.0, 585.0], [334.5, 203.25, 510.0, 423.5], [1160.0, 212.75, 1279.0, 376.5]]},
+        {"label": "table", "bbox_xyxy": [[282.0, 326.5, 761.5, 360.0]]},
+        {"label": "ball", "bbox_xyxy": [[541.56, 284.96, 544.68, 288.08]]}
+      ]
+    },
+    {
+      "frame_id": 73,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[561.0, 195.75, 872.0, 584.5], [334.25, 204.75, 505.0, 433.5], [1159.0, 213.0, 1279.0, 375.0]]},
+        {"label": "table", "bbox_xyxy": [[268.75, 327.0, 732.5, 360.5]]},
+        {"label": "ball", "bbox_xyxy": [[532.5, 279.55, 535.54, 282.59]]}
+      ]
+    },
+    {
+      "frame_id": 74,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[560.0, 185.75, 873.0, 584.0], [332.25, 206.25, 498.5, 425.5], [1159.0, 213.0, 1279.0, 372.0]]},
+        {"label": "table", "bbox_xyxy": [[274.75, 326.0, 776.0, 359.5]]},
+        {"label": "ball", "bbox_xyxy": [[524.25, 277.45, 527.29, 280.49]]}
+      ]
+    },
+    {
+      "frame_id": 75,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[560.5, 175.0, 874.5, 583.5], [331.5, 208.75, 498.0, 427.0]]},
+        {"label": "table", "bbox_xyxy": [[273.0, 326.5, 733.5, 360.0]]},
+        {"label": "ball", "bbox_xyxy": [[517.66, 276.21, 521.18, 279.73]]}
+      ]
+    },
+    {
+      "frame_id": 76,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[566.0, 165.25, 878.5, 583.0], [333.5, 212.75, 498.5, 427.5]]},
+        {"label": "table", "bbox_xyxy": [[272.75, 327.0, 741.0, 360.0]]},
+        {"label": "ball", "bbox_xyxy": [[511.67, 278.02, 514.67, 281.02]]}
+      ]
+    },
+    {
+      "frame_id": 77,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[573.5, 159.0, 884.5, 586.5], [335.75, 218.5, 499.5, 428.5]]},
+        {"label": "table", "bbox_xyxy": [[267.25, 326.5, 755.5, 360.0]]},
+        {"label": "ball", "bbox_xyxy": [[506.12, 279.77, 509.12, 282.77]]}
+      ]
+    },
+    {
+      "frame_id": 78,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[584.0, 155.5, 889.0, 590.0], [338.5, 223.0, 499.5, 429.5]]},
+        {"label": "table", "bbox_xyxy": [[266.75, 327.0, 751.5, 360.0]]},
+        {"label": "ball", "bbox_xyxy": [[499.67, 283.52, 502.67, 286.52]]}
+      ]
+    },
+    {
+      "frame_id": 79,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[596.5, 155.25, 893.0, 592.5], [342.75, 226.75, 499.75, 432.5]]},
+        {"label": "table", "bbox_xyxy": [[270.25, 326.5, 801.5, 359.5]]},
+        {"label": "ball", "bbox_xyxy": [[494.22, 288.72, 497.22, 291.72]]}
+      ]
+    },
+    {
+      "frame_id": 80,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[607.5, 159.25, 895.0, 597.0], [362.5, 230.75, 499.5, 432.0]]},
+        {"label": "table", "bbox_xyxy": [[283.5, 326.0, 787.0, 360.0]]},
+        {"label": "ball", "bbox_xyxy": [[490.37, 295.52, 493.37, 298.52]]}
+      ]
+    },
+    {
+      "frame_id": 81,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[607.5, 163.75, 895.0, 601.0], [373.5, 236.0, 499.75, 431.0]]},
+        {"label": "table", "bbox_xyxy": [[286.5, 325.5, 757.0, 359.5]]},
+        {"label": "ball", "bbox_xyxy": [[486.42, 303.12, 489.42, 306.12]]}
+      ]
+    },
+    {
+      "frame_id": 82,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[608.5, 167.5, 894.5, 605.0], [379.5, 239.5, 501.5, 430.0]]},
+        {"label": "table", "bbox_xyxy": [[283.5, 326.5, 766.0, 360.0]]},
+        {"label": "ball", "bbox_xyxy": [[482.22, 310.82, 485.22, 313.82]]}
+      ]
+    },
+    {
+      "frame_id": 83,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[607.5, 166.5, 895.5, 604.5], [381.5, 244.0, 502.5, 433.0]]},
+        {"label": "table", "bbox_xyxy": [[285.0, 326.5, 778.5, 360.0]]},
+        {"label": "ball", "bbox_xyxy": [[478.27, 321.42, 481.27, 324.42]]}
+      ]
+    },
+    {
+      "frame_id": 84,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[607.5, 163.75, 896.5, 605.5], [387.5, 244.5, 502.75, 428.0]]},
+        {"label": "table", "bbox_xyxy": [[298.5, 326.5, 786.5, 359.5]]},
+        {"label": "ball", "bbox_xyxy": [[475.02, 311.87, 478.02, 314.87]]}
+      ]
+    },
+    {
+      "frame_id": 85,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[607.0, 158.75, 897.0, 605.0], [391.5, 244.0, 503.25, 431.0]]},
+        {"label": "table", "bbox_xyxy": [[312.0, 326.5, 783.0, 359.0]]},
+        {"label": "ball", "bbox_xyxy": [[473.42, 303.47, 476.42, 306.47]]}
+      ]
+    },
+    {
+      "frame_id": 86,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[608.5, 154.25, 896.5, 605.5], [393.0, 240.0, 502.25, 425.0]]},
+        {"label": "table", "bbox_xyxy": [[297.25, 327.0, 788.0, 359.0]]},
+        {"label": "ball", "bbox_xyxy": [[470.97, 296.27, 473.97, 299.27]]}
+      ]
+    },
+    {
+      "frame_id": 87,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[612.5, 151.75, 900.5, 604.0], [398.25, 236.0, 505.25, 431.0]]},
+        {"label": "table", "bbox_xyxy": [[278.5, 326.5, 788.5, 360.0]]},
+        {"label": "ball", "bbox_xyxy": [[474.52, 288.72, 477.52, 291.72]]}
+      ]
+    },
+    {
+      "frame_id": 88,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[614.5, 150.5, 907.5, 603.0], [408.0, 231.0, 505.75, 431.0]]},
+        {"label": "table", "bbox_xyxy": [[293.5, 327.0, 800.0, 359.5]]},
+        {"label": "ball", "bbox_xyxy": [[481.07, 282.62, 484.07, 285.62]]}
+      ]
+    },
+    {
+      "frame_id": 89,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[612.5, 152.0, 912.0, 603.5], [1162.0, 213.5, 1280.0, 380.0], [405.75, 223.25, 506.5, 432.5]]},
+        {"label": "table", "bbox_xyxy": [[298.75, 326.5, 843.5, 359.5]]},
+        {"label": "ball", "bbox_xyxy": [[484.35, 277.0, 487.35, 280.0]]}
+      ]
+    },
+    {
+      "frame_id": 90,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[611.0, 154.75, 913.0, 607.5], [1163.0, 213.75, 1279.0, 379.5]]},
+        {"label": "table", "bbox_xyxy": [[298.5, 326.0, 850.5, 359.5]]},
+        {"label": "ball", "bbox_xyxy": [[490.87, 273.22, 493.87, 276.22]]}
+      ]
+    },
+    {
+      "frame_id": 91,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[615.5, 160.25, 913.0, 617.5], [1162.0, 214.0, 1279.0, 379.5]]},
+        {"label": "table", "bbox_xyxy": [[298.75, 326.0, 844.0, 359.5]]},
+        {"label": "ball", "bbox_xyxy": [[496.12, 270.37, 499.12, 273.37]]}
+      ]
+    },
+    {
+      "frame_id": 92,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[629.0, 166.25, 913.0, 619.0], [1161.0, 214.0, 1279.0, 380.0]]},
+        {"label": "table", "bbox_xyxy": [[294.25, 326.0, 845.5, 359.5]]},
+        {"label": "ball", "bbox_xyxy": [[501.32, 269.07, 504.32, 272.07]]}
+      ]
+    },
+    {
+      "frame_id": 93,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[628.0, 175.25, 913.0, 623.0], [360.75, 197.25, 507.75, 434.0], [1160.0, 214.0, 1279.0, 377.5]]},
+        {"label": "table", "bbox_xyxy": [[296.25, 326.0, 828.5, 359.0]]},
+        {"label": "ball", "bbox_xyxy": [[507.37, 268.72, 510.37, 271.72]]}
+      ]
+    },
+    {
+      "frame_id": 94,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[626.0, 181.0, 912.5, 623.5], [367.25, 194.75, 507.25, 433.5], [1161.0, 214.0, 1279.0, 378.5]]},
+        {"label": "table", "bbox_xyxy": [[284.5, 326.5, 803.5, 360.0]]},
+        {"label": "ball", "bbox_xyxy": [[511.72, 271.02, 514.72, 274.02]]}
+      ]
+    },
+    {
+      "frame_id": 95,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[625.5, 187.5, 912.0, 624.0], [365.5, 193.25, 509.75, 435.5], [1161.0, 214.25, 1279.0, 380.0]]},
+        {"label": "ball", "bbox_xyxy": [[516.67, 273.87, 519.67, 276.87]]}
+      ]
+    },
+    {
+      "frame_id": 96,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[625.0, 195.75, 911.0, 624.0], [367.25, 193.25, 511.75, 435.5], [1161.0, 214.25, 1279.0, 380.0]]},
+        {"label": "table", "bbox_xyxy": [[281.0, 326.5, 726.0, 361.0]]},
+        {"label": "ball", "bbox_xyxy": [[521.77, 278.92, 524.77, 281.92]]}
+      ]
+    },
+    {
+      "frame_id": 97,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[625.0, 204.25, 909.5, 625.0], [380.25, 195.0, 509.25, 423.5]]},
+        {"label": "table", "bbox_xyxy": [[278.0, 327.0, 742.0, 361.0]]},
+        {"label": "ball", "bbox_xyxy": [[526.82, 284.67, 529.82, 287.67]]}
+      ]
+    },
+    {
+      "frame_id": 98,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[625.0, 215.75, 908.0, 625.0], [375.75, 196.5, 507.5, 424.0], [1162.0, 214.5, 1279.0, 378.5]]},
+        {"label": "table", "bbox_xyxy": [[283.0, 327.0, 732.0, 361.0]]},
+        {"label": "ball", "bbox_xyxy": [[534.05, 293.6, 537.05, 296.6]]}
+      ]
+    },
+    {
+      "frame_id": 99,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[623.5, 220.75, 908.5, 625.0], [363.5, 198.0, 511.5, 427.0]]},
+        {"label": "table", "bbox_xyxy": [[289.0, 326.5, 702.0, 361.0]]},
+        {"label": "ball", "bbox_xyxy": [[539.02, 305.42, 542.02, 308.42]]}
+      ]
+    },
+    {
+      "frame_id": 100,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[619.0, 224.75, 908.5, 625.0], [366.0, 202.0, 511.75, 424.5], [1165.0, 215.0, 1278.0, 378.0]]},
+        {"label": "ball", "bbox_xyxy": [[543.91, 318.06, 547.83, 321.98]]}
+      ]
+    },
+    {
+      "frame_id": 101,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[614.0, 228.0, 908.5, 625.0], [375.0, 201.75, 512.0, 422.5]]},
+        {"label": "table", "bbox_xyxy": [[287.75, 326.5, 711.0, 361.0]]},
+        {"label": "ball", "bbox_xyxy": [[550.47, 331.77, 553.47, 334.77]]}
+      ]
+    },
+    {
+      "frame_id": 102,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[611.5, 229.0, 908.0, 624.5], [368.25, 199.25, 511.5, 426.0]]},
+        {"label": "ball", "bbox_xyxy": [[555.27, 337.67, 558.27, 340.67]]}
+      ]
+    },
+    {
+      "frame_id": 103,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[605.0, 229.0, 907.5, 624.5], [373.5, 197.75, 511.75, 424.5]]},
+        {"label": "ball", "bbox_xyxy": [[558.12, 326.17, 561.82, 329.87]]}
+      ]
+    },
+    {
+      "frame_id": 104,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[601.0, 227.75, 907.5, 624.5], [372.5, 198.25, 517.5, 426.0]]},
+        {"label": "ball", "bbox_xyxy": [[562.22, 317.47, 565.22, 320.47]]}
+      ]
+    },
+    {
+      "frame_id": 105,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[595.0, 223.5, 908.5, 624.5], [366.5, 204.0, 516.5, 425.5]]},
+        {"label": "ball", "bbox_xyxy": [[567.22, 308.27, 570.22, 311.27]]}
+      ]
+    },
+    {
+      "frame_id": 106,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[591.0, 214.25, 910.0, 624.5], [376.25, 208.5, 519.0, 416.0]]},
+        {"label": "ball", "bbox_xyxy": [[570.47, 302.12, 573.47, 305.12]]}
+      ]
+    },
+    {
+      "frame_id": 107,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[585.5, 208.25, 913.0, 624.0], [363.0, 214.5, 517.5, 425.0]]},
+        {"label": "ball", "bbox_xyxy": [[574.17, 299.12, 577.17, 302.12]]}
+      ]
+    },
+    {
+      "frame_id": 108,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[578.5, 198.25, 913.0, 624.0], [366.5, 213.0, 515.5, 424.0]]},
+        {"label": "ball", "bbox_xyxy": [[578.78, 297.18, 582.56, 300.96]]}
+      ]
+    },
+    {
+      "frame_id": 109,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[566.0, 190.5, 907.5, 622.5], [364.0, 214.5, 519.0, 426.5]]},
+        {"label": "ball", "bbox_xyxy": [[582.82, 297.57, 585.82, 300.57]]}
+      ]
+    },
+    {
+      "frame_id": 110,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[558.5, 188.25, 896.5, 622.0], [365.0, 215.5, 519.0, 427.0]]},
+        {"label": "ball", "bbox_xyxy": [[585.79, 301.64, 589.61, 305.46]]}
+      ]
+    },
+    {
+      "frame_id": 111,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[549.0, 190.0, 886.0, 622.5], [359.5, 213.0, 522.5, 430.5]]},
+        {"label": "ball", "bbox_xyxy": [[557.66, 290.96, 565.08, 298.38]]}
+      ]
+    },
+    {
+      "frame_id": 112,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[553.0, 193.5, 869.0, 622.0]]},
+        {"label": "table", "bbox_xyxy": [[283.25, 326.0, 748.0, 359.5]]},
+        {"label": "ball", "bbox_xyxy": [[517.64, 279.44, 525.06, 286.86]]}
+      ]
+    },
+    {
+      "frame_id": 113,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[565.0, 198.0, 848.5, 621.5], [367.25, 214.25, 501.75, 425.5]]},
+        {"label": "table", "bbox_xyxy": [[282.75, 326.0, 738.5, 360.0]]},
+        {"label": "ball", "bbox_xyxy": [[484.69, 275.09, 491.05, 281.45]]}
+      ]
+    },
+    {
+      "frame_id": 114,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[587.0, 200.25, 835.0, 622.0], [361.25, 213.75, 502.5, 423.0]]},
+        {"label": "table", "bbox_xyxy": [[287.5, 326.5, 733.5, 360.0]]}
+      ]
+    },
+    {
+      "frame_id": 115,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[609.5, 202.25, 835.0, 621.5], [362.75, 216.25, 500.5, 420.0]]},
+        {"label": "ball", "bbox_xyxy": [[425.65, 276.2, 432.89, 283.44]]}
+      ]
+    },
+    {
+      "frame_id": 116,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[623.5, 202.25, 836.0, 621.0], [368.75, 222.0, 496.5, 424.0]]},
+        {"label": "ball", "bbox_xyxy": [[400.09, 282.39, 405.91, 288.21]]}
+      ]
+    },
+    {
+      "frame_id": 117,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[624.0, 199.5, 837.0, 621.0]]},
+        {"label": "ball", "bbox_xyxy": [[377.34, 291.43, 383.11, 297.21]]}
+      ]
+    },
+    {
+      "frame_id": 118,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[625.5, 193.0, 839.0, 619.0]]},
+        {"label": "ball", "bbox_xyxy": [[358.23, 302.33, 364.41, 308.51]]}
+      ]
+    },
+    {
+      "frame_id": 119,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[631.0, 184.0, 843.5, 614.0]]},
+        {"label": "table", "bbox_xyxy": [[274.75, 326.0, 781.5, 358.5]]},
+        {"label": "ball", "bbox_xyxy": [[339.88, 316.58, 344.02, 320.72]]}
+      ]
+    },
+    {
+      "frame_id": 120,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[633.0, 175.75, 848.0, 608.5]]},
+        {"label": "table", "bbox_xyxy": [[274.5, 325.5, 764.0, 358.5]]},
+        {"label": "ball", "bbox_xyxy": [[323.53, 326.18, 327.91, 330.56]]}
+      ]
+    },
+    {
+      "frame_id": 121,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[633.0, 167.5, 854.5, 603.0]]},
+        {"label": "ball", "bbox_xyxy": [[304.27, 309.87, 309.23, 314.83]]}
+      ]
+    },
+    {
+      "frame_id": 122,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[632.0, 162.75, 868.5, 599.5]]},
+        {"label": "ball", "bbox_xyxy": [[289.42, 298.82, 293.52, 302.92]]}
+      ]
+    },
+    {
+      "frame_id": 123,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[636.0, 159.5, 882.0, 600.0]]},
+        {"label": "table", "bbox_xyxy": [[276.25, 326.0, 811.5, 358.5]]},
+        {"label": "ball", "bbox_xyxy": [[274.4, 289.2, 279.64, 294.44]]}
+      ]
+    },
+    {
+      "frame_id": 124,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[639.0, 156.25, 890.0, 602.0]]},
+        {"label": "ball", "bbox_xyxy": [[261.22, 284.37, 265.12, 288.27]]}
+      ]
+    },
+    {
+      "frame_id": 125,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[649.0, 154.75, 914.5, 602.5]]},
+        {"label": "ball", "bbox_xyxy": [[249.22, 282.97, 252.22, 285.97]]}
+      ]
+    },
+    {
+      "frame_id": 126,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[656.0, 155.0, 929.0, 602.5]]},
+        {"label": "ball", "bbox_xyxy": [[237.64, 282.94, 240.96, 286.26]]}
+      ]
+    },
+    {
+      "frame_id": 127,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[659.0, 153.5, 932.5, 603.0]]},
+        {"label": "table", "bbox_xyxy": [[281.75, 325.5, 815.0, 358.0]]},
+        {"label": "ball", "bbox_xyxy": [[226.37, 285.07, 229.37, 288.07]]}
+      ]
+    },
+    {
+      "frame_id": 128,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[670.0, 150.0, 932.5, 602.5]]},
+        {"label": "table", "bbox_xyxy": [[277.0, 325.5, 825.0, 358.0]]},
+        {"label": "ball", "bbox_xyxy": [[217.16, 289.06, 221.18, 293.08]]}
+      ]
+    },
+    {
+      "frame_id": 129,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[682.5, 146.0, 936.5, 602.5]]},
+        {"label": "table", "bbox_xyxy": [[277.25, 325.5, 827.5, 357.5]]},
+        {"label": "ball", "bbox_xyxy": [[207.35, 295.85, 210.39, 298.89]]}
+      ]
+    },
+    {
+      "frame_id": 130,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[693.0, 143.0, 947.0, 600.5]]},
+        {"label": "table", "bbox_xyxy": [[281.25, 325.0, 841.0, 357.5]]},
+        {"label": "ball", "bbox_xyxy": [[211.67, 293.87, 216.67, 298.87]]}
+      ]
+    },
+    {
+      "frame_id": 131,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[702.5, 140.75, 962.5, 601.5]]},
+        {"label": "table", "bbox_xyxy": [[289.5, 325.5, 839.5, 357.5]]},
+        {"label": "ball", "bbox_xyxy": [[237.83, 282.58, 243.21, 287.96]]}
+      ]
+    },
+    {
+      "frame_id": 132,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[713.0, 142.0, 982.0, 605.0], [211.12, 215.0, 372.25, 407.0]]},
+        {"label": "table", "bbox_xyxy": [[287.0, 325.0, 885.5, 357.5]]},
+        {"label": "ball", "bbox_xyxy": [[265.44, 275.99, 270.1, 280.65]]}
+      ]
+    },
+    {
+      "frame_id": 133,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[721.0, 145.5, 1006.5, 610.0], [205.12, 219.0, 328.25, 408.0]]},
+        {"label": "table", "bbox_xyxy": [[272.5, 325.0, 921.5, 357.5]]},
+        {"label": "ball", "bbox_xyxy": [[294.47, 271.77, 299.77, 277.07]]}
+      ]
+    },
+    {
+      "frame_id": 134,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[730.0, 150.75, 1023.5, 614.5], [182.38, 216.0, 340.25, 414.5]]},
+        {"label": "table", "bbox_xyxy": [[276.5, 325.5, 884.5, 358.0]]},
+        {"label": "ball", "bbox_xyxy": [[327.37, 271.62, 335.07, 279.32]]}
+      ]
+    },
+    {
+      "frame_id": 135,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[739.0, 159.25, 1032.0, 618.5], [165.25, 218.75, 339.25, 431.5]]},
+        {"label": "table", "bbox_xyxy": [[257.0, 325.0, 841.0, 357.5]]},
+        {"label": "ball", "bbox_xyxy": [[362.76, 274.81, 369.94, 281.99]]}
+      ]
+    },
+    {
+      "frame_id": 136,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[747.5, 166.5, 1032.0, 618.5], [155.75, 217.75, 280.75, 435.0]]},
+        {"label": "table", "bbox_xyxy": [[290.75, 325.5, 804.0, 358.0]]},
+        {"label": "ball", "bbox_xyxy": [[398.48, 282.33, 408.26, 292.11]]}
+      ]
+    },
+    {
+      "frame_id": 137,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[754.0, 174.25, 1031.0, 619.0], [154.75, 220.5, 284.0, 436.5]]},
+        {"label": "table", "bbox_xyxy": [[264.75, 325.5, 807.0, 358.0]]},
+        {"label": "ball", "bbox_xyxy": [[438.26, 294.26, 447.98, 303.98]]}
+      ]
+    },
+    {
+      "frame_id": 138,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[759.5, 180.75, 1028.0, 619.0], [140.75, 222.0, 262.5, 436.0]]},
+        {"label": "table", "bbox_xyxy": [[272.75, 325.5, 805.5, 357.5]]},
+        {"label": "ball", "bbox_xyxy": [[476.93, 308.98, 485.07, 317.12]]}
+      ]
+    },
+    {
+      "frame_id": 139,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[759.5, 188.0, 1027.0, 619.0], [151.88, 231.5, 251.12, 437.0]]},
+        {"label": "table", "bbox_xyxy": [[258.5, 324.5, 828.5, 358.5]]},
+        {"label": "ball", "bbox_xyxy": [[495.37, 319.12, 498.37, 322.12]]}
+      ]
+    },
+    {
+      "frame_id": 140,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[771.5, 189.25, 1026.0, 619.0], [110.25, 227.5, 245.5, 436.0]]},
+        {"label": "table", "bbox_xyxy": [[253.25, 325.5, 843.5, 358.5]]},
+        {"label": "ball", "bbox_xyxy": [[485.72, 318.97, 488.72, 321.97]]}
+      ]
+    },
+    {
+      "frame_id": 141,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[773.5, 187.5, 1026.0, 619.0], [106.5, 224.75, 239.88, 436.5]]},
+        {"label": "table", "bbox_xyxy": [[262.5, 324.5, 848.0, 358.5]]},
+        {"label": "ball", "bbox_xyxy": [[476.41, 320.71, 479.43, 323.73]]}
+      ]
+    }
+  ]
+}

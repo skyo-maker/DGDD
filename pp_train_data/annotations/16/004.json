@@ -1,0 +1,689 @@
+{
+  "video_id": "16_004",
+  "video_path": "rallies_videos/16/004.mp4",
+  "frame_width": 1280,
+  "frame_height": 720,
+  "num_frames": 76,
+  "frames": [
+    {
+      "frame_id": 0,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[838.5, 313.5, 928.0, 511.0], [372.75, 282.0, 450.75, 482.0]]},
+        {"label": "referee", "bbox_xyxy": [[616.0, 204.75, 673.5, 334.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[628.89, 379.14, 635.41, 385.66]]}
+      ]
+    },
+    {
+      "frame_id": 1,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[842.0, 313.0, 926.0, 514.0], [377.5, 284.0, 458.75, 479.5]]},
+        {"label": "referee", "bbox_xyxy": [[616.0, 204.75, 673.5, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 366.5, 824.5, 451.5]]},
+        {"label": "ball", "bbox_xyxy": [[594.53, 383.18, 604.75, 393.4]]}
+      ]
+    },
+    {
+      "frame_id": 2,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[841.5, 313.0, 924.0, 519.5], [379.5, 284.5, 467.5, 479.5]]},
+        {"label": "referee", "bbox_xyxy": [[616.0, 205.0, 673.0, 334.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[581.92, 390.07, 588.16, 396.31]]}
+      ]
+    },
+    {
+      "frame_id": 3,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[842.0, 312.5, 922.0, 524.0], [382.0, 285.5, 473.5, 480.5]]},
+        {"label": "referee", "bbox_xyxy": [[616.0, 204.75, 673.5, 334.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.5]]},
+        {"label": "ball", "bbox_xyxy": [[565.21, 395.26, 573.87, 403.92]]}
+      ]
+    },
+    {
+      "frame_id": 4,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[842.0, 315.0, 921.0, 525.0], [385.25, 289.0, 476.25, 483.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 205.0, 673.5, 334.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[551.62, 404.22, 557.66, 410.26]]}
+      ]
+    },
+    {
+      "frame_id": 5,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[843.5, 315.0, 921.0, 526.5], [389.5, 299.5, 478.75, 485.0]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 205.0, 673.5, 334.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[527.72, 397.37, 533.67, 403.33]]}
+      ]
+    },
+    {
+      "frame_id": 6,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[392.25, 302.5, 479.25, 485.5], [844.0, 315.0, 920.0, 526.5]]},
+        {"label": "referee", "bbox_xyxy": [[616.0, 204.75, 673.5, 334.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[519.06, 395.66, 522.42, 399.02]]}
+      ]
+    },
+    {
+      "frame_id": 7,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[844.5, 314.5, 920.0, 526.5], [393.25, 304.5, 478.75, 485.0]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 204.75, 673.5, 334.0]]},
+        {"label": "table", "bbox_xyxy": [[450.25, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[507.47, 394.07, 511.71, 398.31]]}
+      ]
+    },
+    {
+      "frame_id": 8,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[846.0, 315.5, 920.0, 526.0], [393.75, 308.0, 479.0, 485.0]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 204.75, 673.5, 333.5]]},
+        {"label": "table", "bbox_xyxy": [[450.25, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[496.82, 394.12, 500.16, 397.46]]}
+      ]
+    },
+    {
+      "frame_id": 9,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[846.5, 312.5, 920.5, 526.0], [393.5, 310.5, 479.5, 485.0]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 204.75, 673.5, 334.0]]},
+        {"label": "table", "bbox_xyxy": [[450.25, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[485.23, 394.28, 490.25, 399.3]]}
+      ]
+    },
+    {
+      "frame_id": 10,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[392.25, 316.0, 479.25, 485.5], [847.5, 310.5, 921.0, 526.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 204.75, 673.5, 334.0]]},
+        {"label": "table", "bbox_xyxy": [[450.25, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[467.19, 400.99, 470.19, 403.99]]}
+      ]
+    },
+    {
+      "frame_id": 11,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[847.5, 312.0, 921.5, 528.0], [388.5, 318.0, 487.25, 485.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 204.75, 673.5, 334.0]]},
+        {"label": "table", "bbox_xyxy": [[450.25, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[484.69, 392.58, 493.6, 401.5]]}
+      ]
+    },
+    {
+      "frame_id": 12,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[382.5, 317.5, 497.5, 485.5], [847.5, 315.5, 921.0, 531.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.0, 204.75, 673.5, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.25, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[507.76, 387.81, 517.62, 397.67]]}
+      ]
+    },
+    {
+      "frame_id": 13,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[368.0, 314.5, 495.25, 485.5], [847.0, 320.0, 921.5, 539.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.0, 204.75, 673.5, 334.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 366.5, 824.0, 451.0]]}
+      ]
+    },
+    {
+      "frame_id": 14,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[847.5, 330.0, 921.0, 540.5], [360.5, 313.0, 491.25, 485.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.0, 204.5, 674.0, 334.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 366.5, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[577.53, 380.63, 585.25, 388.35]]}
+      ]
+    },
+    {
+      "frame_id": 15,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[845.5, 333.5, 921.5, 541.5], [351.75, 310.0, 489.5, 485.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.0, 204.5, 674.0, 335.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 366.5, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[598.64, 380.54, 606.04, 387.94]]}
+      ]
+    },
+    {
+      "frame_id": 16,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[842.5, 336.5, 923.0, 542.0], [347.0, 305.5, 484.75, 485.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.0, 204.5, 674.0, 335.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[619.62, 380.12, 628.46, 388.96]]}
+      ]
+    },
+    {
+      "frame_id": 17,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[340.75, 299.0, 478.0, 484.5], [839.0, 342.5, 924.5, 542.0]]},
+        {"label": "referee", "bbox_xyxy": [[615.0, 204.5, 673.5, 334.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 366.5, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[661.12, 383.47, 670.48, 392.83]]}
+      ]
+    },
+    {
+      "frame_id": 18,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[336.25, 295.0, 470.75, 485.5], [838.0, 344.5, 925.0, 541.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 204.5, 673.5, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.25, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[679.29, 387.89, 688.29, 396.89]]}
+      ]
+    },
+    {
+      "frame_id": 19,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[330.25, 294.5, 455.0, 488.5], [837.0, 346.0, 926.0, 541.0]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 204.5, 673.5, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[697.5, 392.0, 707.58, 402.08]]}
+      ]
+    },
+    {
+      "frame_id": 20,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[838.5, 347.0, 926.5, 540.0], [326.75, 293.5, 443.25, 491.0]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 204.5, 673.5, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[716.81, 398.81, 724.47, 406.47]]}
+      ]
+    },
+    {
+      "frame_id": 21,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[837.0, 348.0, 927.0, 534.0], [318.25, 296.5, 433.5, 493.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 204.5, 673.5, 335.0]]},
+        {"label": "table", "bbox_xyxy": [[449.75, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[751.08, 400.88, 757.12, 406.92]]}
+      ]
+    },
+    {
+      "frame_id": 22,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[836.5, 348.5, 927.0, 531.0], [314.5, 297.5, 433.5, 493.0]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 204.5, 673.5, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[765.12, 395.57, 770.66, 401.11]]}
+      ]
+    },
+    {
+      "frame_id": 23,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[837.0, 348.5, 927.5, 530.0], [313.0, 297.0, 433.25, 493.0]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 204.5, 673.5, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[779.95, 392.05, 785.33, 397.43]]}
+      ]
+    },
+    {
+      "frame_id": 24,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[836.0, 346.0, 927.5, 529.0], [311.0, 295.5, 428.5, 491.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 204.75, 673.5, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[793.88, 389.08, 797.3, 392.5]]}
+      ]
+    },
+    {
+      "frame_id": 25,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[837.0, 342.0, 931.5, 522.0], [292.75, 291.5, 400.25, 496.0]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 204.75, 673.5, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[820.14, 385.19, 825.74, 390.79]]}
+      ]
+    },
+    {
+      "frame_id": 26,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[832.0, 339.0, 944.0, 522.0], [284.5, 291.0, 378.75, 503.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 205.0, 673.5, 335.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[820.33, 380.13, 834.55, 394.35]]}
+      ]
+    },
+    {
+      "frame_id": 27,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[814.0, 332.0, 954.5, 519.0], [276.25, 289.0, 370.25, 508.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 205.0, 673.5, 335.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[762.27, 366.47, 787.41, 391.61]]}
+      ]
+    },
+    {
+      "frame_id": 28,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[819.5, 330.0, 962.0, 511.5], [268.25, 288.0, 361.75, 513.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 205.5, 673.5, 335.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[707.46, 360.91, 733.34, 386.79]]}
+      ]
+    },
+    {
+      "frame_id": 29,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[244.5, 289.0, 347.0, 522.0], [846.5, 326.0, 971.0, 498.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 205.5, 673.5, 335.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[610.89, 362.64, 629.31, 381.06]]}
+      ]
+    },
+    {
+      "frame_id": 30,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[847.0, 326.0, 973.0, 495.0], [239.75, 297.0, 339.0, 522.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.0, 205.5, 673.5, 335.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 366.5, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[564.61, 365.51, 582.97, 383.87]]}
+      ]
+    },
+    {
+      "frame_id": 31,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[849.0, 326.5, 974.5, 495.5], [233.62, 299.0, 328.5, 523.0]]},
+        {"label": "referee", "bbox_xyxy": [[615.0, 205.0, 673.5, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.25, 366.5, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[522.73, 372.03, 541.15, 390.45]]}
+      ]
+    },
+    {
+      "frame_id": 32,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[853.0, 326.5, 976.5, 495.5], [222.0, 303.0, 315.75, 522.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 205.25, 673.5, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[481.0, 364.55, 498.68, 382.23]]}
+      ]
+    },
+    {
+      "frame_id": 33,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[848.5, 322.0, 978.0, 496.0], [214.38, 304.0, 302.0, 522.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 205.0, 673.0, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[398.08, 349.98, 414.42, 366.32]]}
+      ]
+    },
+    {
+      "frame_id": 34,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[847.0, 317.0, 977.5, 496.0], [212.12, 305.0, 299.75, 522.0]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 205.0, 673.0, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[358.39, 346.24, 375.61, 363.46]]}
+      ]
+    },
+    {
+      "frame_id": 35,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[848.0, 315.0, 976.5, 496.0], [207.25, 305.0, 296.75, 521.0]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 205.25, 673.0, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[322.04, 346.54, 338.34, 362.84]]}
+      ]
+    },
+    {
+      "frame_id": 36,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[850.0, 310.5, 974.5, 497.0], [203.12, 303.0, 293.75, 518.0]]},
+        {"label": "referee", "bbox_xyxy": [[616.0, 205.0, 673.0, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[289.02, 349.07, 302.46, 362.51]]}
+      ]
+    },
+    {
+      "frame_id": 37,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[860.0, 305.0, 966.5, 506.5], [174.62, 289.0, 295.75, 510.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 205.0, 673.0, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[313.71, 332.01, 323.37, 341.67]]}
+      ]
+    },
+    {
+      "frame_id": 38,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[149.25, 283.5, 278.75, 509.0], [866.0, 306.0, 962.5, 512.5]]},
+        {"label": "referee", "bbox_xyxy": [[616.0, 205.0, 673.0, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[337.38, 320.18, 345.62, 328.42]]}
+      ]
+    },
+    {
+      "frame_id": 39,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[131.88, 278.5, 271.75, 507.0], [871.5, 307.5, 957.5, 520.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 205.0, 673.0, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[349.79, 316.39, 356.49, 323.09]]}
+      ]
+    },
+    {
+      "frame_id": 40,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[124.94, 270.5, 269.0, 503.5], [873.5, 315.0, 951.5, 527.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.0, 204.75, 673.0, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[367.35, 310.05, 373.83, 316.53]]}
+      ]
+    },
+    {
+      "frame_id": 41,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[873.5, 318.0, 942.0, 540.5], [119.38, 264.0, 252.38, 498.5]]},
+        {"label": "referee", "bbox_xyxy": [[614.5, 205.0, 673.0, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[391.77, 301.27, 398.91, 308.41]]}
+      ]
+    },
+    {
+      "frame_id": 42,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[119.12, 264.0, 252.88, 498.5], [873.5, 317.5, 942.0, 540.5]]},
+        {"label": "referee", "bbox_xyxy": [[614.5, 205.0, 673.0, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[391.54, 300.64, 398.94, 308.04]]}
+      ]
+    },
+    {
+      "frame_id": 43,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[116.75, 259.5, 248.0, 498.0], [866.5, 332.0, 941.5, 548.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.0, 204.75, 673.0, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[424.68, 294.23, 430.4, 299.95]]}
+      ]
+    },
+    {
+      "frame_id": 44,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[857.5, 332.5, 939.5, 553.0], [119.94, 261.5, 239.25, 496.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.0, 205.0, 673.0, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[448.04, 291.94, 454.34, 298.24]]}
+      ]
+    },
+    {
+      "frame_id": 45,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[855.5, 332.5, 934.5, 554.0], [138.25, 266.0, 235.5, 486.0]]},
+        {"label": "referee", "bbox_xyxy": [[615.0, 204.75, 673.0, 334.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[478.26, 292.21, 484.84, 298.79]]}
+      ]
+    },
+    {
+      "frame_id": 46,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[855.0, 331.5, 936.5, 553.5], [152.0, 269.5, 247.5, 480.0]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 204.75, 673.5, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[491.61, 293.86, 499.07, 301.32]]}
+      ]
+    },
+    {
+      "frame_id": 47,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[854.5, 330.5, 943.0, 553.5], [163.62, 275.0, 258.5, 482.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 204.75, 673.0, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[507.6, 297.25, 514.78, 304.43]]}
+      ]
+    },
+    {
+      "frame_id": 48,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[853.0, 330.5, 947.5, 557.5], [162.25, 280.0, 258.5, 485.0]]},
+        {"label": "referee", "bbox_xyxy": [[615.5, 204.75, 673.0, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[521.97, 302.17, 527.91, 308.11]]}
+      ]
+    },
+    {
+      "frame_id": 49,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[157.0, 284.0, 259.0, 485.0], [839.0, 337.5, 952.0, 571.0]]},
+        {"label": "referee", "bbox_xyxy": [[615.0, 204.75, 673.0, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[550.21, 312.25, 557.68, 319.73]]}
+      ]
+    },
+    {
+      "frame_id": 50,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[150.75, 283.5, 259.25, 485.0], [832.5, 339.0, 951.0, 575.0]]},
+        {"label": "referee", "bbox_xyxy": [[614.5, 204.75, 673.5, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[564.56, 318.86, 572.74, 327.04]]}
+      ]
+    },
+    {
+      "frame_id": 51,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[141.12, 283.5, 258.75, 484.0], [831.0, 339.0, 948.0, 575.5]]},
+        {"label": "referee", "bbox_xyxy": [[614.5, 204.75, 673.0, 334.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[578.54, 327.39, 586.54, 335.39]]}
+      ]
+    },
+    {
+      "frame_id": 52,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[833.5, 338.5, 941.0, 575.5], [132.38, 284.0, 253.5, 481.5]]},
+        {"label": "referee", "bbox_xyxy": [[614.5, 204.5, 673.5, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[591.88, 335.93, 599.2, 343.25]]}
+      ]
+    },
+    {
+      "frame_id": 53,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[831.5, 338.0, 915.0, 573.5], [115.19, 282.5, 227.25, 487.5]]},
+        {"label": "referee", "bbox_xyxy": [[615.0, 204.5, 673.5, 335.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[618.86, 356.61, 627.02, 364.77]]}
+      ]
+    },
+    {
+      "frame_id": 54,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[823.0, 338.0, 904.0, 573.0], [106.31, 281.0, 214.0, 493.0]]},
+        {"label": "referee", "bbox_xyxy": [[614.0, 204.5, 673.5, 335.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[631.26, 367.56, 640.64, 376.94]]}
+      ]
+    },
+    {
+      "frame_id": 55,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[813.5, 340.5, 902.0, 573.0], [98.0, 281.0, 202.5, 498.0]]},
+        {"label": "referee", "bbox_xyxy": [[614.0, 204.75, 673.5, 335.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.5, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[645.21, 379.86, 655.47, 390.12]]}
+      ]
+    },
+    {
+      "frame_id": 56,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[803.0, 343.0, 899.5, 570.0], [90.44, 281.0, 190.62, 503.0]]},
+        {"label": "referee", "bbox_xyxy": [[614.0, 204.75, 673.5, 335.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 367.0, 824.5, 451.5]]},
+        {"label": "ball", "bbox_xyxy": [[659.8, 393.7, 663.88, 397.78]]}
+      ]
+    },
+    {
+      "frame_id": 57,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[756.5, 351.5, 895.0, 569.5], [52.88, 286.5, 169.62, 509.0]]},
+        {"label": "referee", "bbox_xyxy": [[614.0, 204.5, 673.5, 335.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 366.5, 824.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[676.59, 374.89, 682.39, 380.69]]}
+      ]
+    },
+    {
+      "frame_id": 58,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[737.0, 354.5, 904.5, 569.0], [33.88, 288.5, 168.88, 511.0]]},
+        {"label": "referee", "bbox_xyxy": [[614.0, 204.5, 673.5, 335.5]]},
+        {"label": "table", "bbox_xyxy": [[450.25, 367.0, 823.0, 451.0]]},
+        {"label": "ball", "bbox_xyxy": [[686.24, 367.0, 690.13, 370.88]]}
+      ]
+    },
+    {
+      "frame_id": 59,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[22.62, 295.0, 169.0, 511.0], [724.5, 356.0, 908.5, 569.0]]},
+        {"label": "referee", "bbox_xyxy": [[614.0, 204.5, 673.5, 335.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 366.5, 824.0, 451.5]]},
+        {"label": "ball", "bbox_xyxy": [[692.46, 361.06, 696.72, 365.32]]}
+      ]
+    },
+    {
+      "frame_id": 60,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[19.75, 295.5, 169.62, 511.0], [718.5, 356.0, 906.5, 569.0]]},
+        {"label": "referee", "bbox_xyxy": [[614.0, 204.5, 673.5, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.25, 366.5, 822.0, 451.5]]},
+        {"label": "ball", "bbox_xyxy": [[701.09, 354.44, 705.69, 359.04]]}
+      ]
+    },
+    {
+      "frame_id": 61,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[718.0, 349.5, 885.5, 568.5], [13.88, 296.5, 162.5, 512.5]]},
+        {"label": "referee", "bbox_xyxy": [[614.0, 204.5, 673.5, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[451.0, 366.5, 819.0, 451.5]]},
+        {"label": "ball", "bbox_xyxy": [[716.06, 347.41, 719.42, 350.77]]}
+      ]
+    },
+    {
+      "frame_id": 62,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[718.0, 341.5, 873.5, 569.0], [11.12, 296.5, 152.75, 513.0]]},
+        {"label": "referee", "bbox_xyxy": [[614.0, 204.5, 673.5, 335.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 366.5, 823.5, 451.5]]},
+        {"label": "ball", "bbox_xyxy": [[723.51, 345.01, 727.49, 348.99]]}
+      ]
+    },
+    {
+      "frame_id": 63,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[718.0, 343.0, 863.0, 569.5], [0.0, 296.5, 134.75, 511.5]]},
+        {"label": "referee", "bbox_xyxy": [[614.0, 204.5, 673.5, 334.0]]},
+        {"label": "table", "bbox_xyxy": [[449.75, 367.0, 825.0, 451.5]]},
+        {"label": "ball", "bbox_xyxy": [[723.42, 337.72, 741.66, 355.96]]}
+      ]
+    },
+    {
+      "frame_id": 64,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[717.5, 343.5, 856.5, 569.5], [0.0, 299.0, 113.94, 514.5]]},
+        {"label": "referee", "bbox_xyxy": [[614.0, 204.5, 673.5, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[449.75, 366.5, 824.5, 451.5]]},
+        {"label": "ball", "bbox_xyxy": [[723.78, 331.38, 755.9, 363.5]]}
+      ]
+    },
+    {
+      "frame_id": 65,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[694.5, 344.0, 848.5, 566.5], [0.0, 301.5, 88.5, 524.0]]},
+        {"label": "referee", "bbox_xyxy": [[613.5, 204.5, 673.5, 334.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 366.5, 824.5, 451.5]]},
+        {"label": "ball", "bbox_xyxy": [[544.34, 402.93, 577.45, 436.05]]}
+      ]
+    },
+    {
+      "frame_id": 66,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[694.5, 344.5, 844.0, 564.5], [0.0, 303.5, 81.62, 523.0]]},
+        {"label": "referee", "bbox_xyxy": [[613.5, 204.75, 673.0, 333.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 366.5, 824.0, 451.5]]},
+        {"label": "ball", "bbox_xyxy": [[468.3, 389.38, 499.41, 420.5]]}
+      ]
+    },
+    {
+      "frame_id": 67,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[698.5, 345.0, 839.0, 564.5], [0.0, 310.0, 75.88, 532.0]]},
+        {"label": "referee", "bbox_xyxy": [[614.0, 204.75, 673.0, 333.0]]},
+        {"label": "table", "bbox_xyxy": [[450.25, 366.5, 824.0, 451.5]]},
+        {"label": "ball", "bbox_xyxy": [[392.44, 375.36, 423.7, 406.62]]}
+      ]
+    },
+    {
+      "frame_id": 68,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[699.0, 348.0, 832.5, 561.0], [0.0, 315.0, 69.94, 537.5]]},
+        {"label": "referee", "bbox_xyxy": [[614.0, 204.75, 673.0, 332.5]]},
+        {"label": "table", "bbox_xyxy": [[450.25, 366.5, 823.5, 451.5]]},
+        {"label": "ball", "bbox_xyxy": [[316.43, 362.23, 349.6, 395.39]]}
+      ]
+    },
+    {
+      "frame_id": 69,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[692.5, 353.5, 822.5, 555.0], [0.0, 318.5, 52.25, 553.5]]},
+        {"label": "referee", "bbox_xyxy": [[614.0, 204.5, 673.5, 332.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 366.5, 823.5, 451.5]]},
+        {"label": "ball", "bbox_xyxy": [[179.23, 341.09, 208.45, 370.3]]}
+      ]
+    },
+    {
+      "frame_id": 70,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[682.0, 358.0, 822.5, 554.0], [0.0, 325.0, 47.66, 551.0]]},
+        {"label": "referee", "bbox_xyxy": [[613.5, 204.5, 673.5, 332.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 366.5, 823.5, 451.5]]},
+        {"label": "ball", "bbox_xyxy": [[109.75, 329.14, 141.13, 360.51]]}
+      ]
+    },
+    {
+      "frame_id": 71,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[680.0, 361.5, 824.5, 554.0], [0.0, 326.0, 48.16, 549.5]]},
+        {"label": "referee", "bbox_xyxy": [[614.0, 204.5, 673.5, 332.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 366.5, 823.5, 451.5]]},
+        {"label": "ball", "bbox_xyxy": [[41.78, 319.39, 72.65, 350.27]]}
+      ]
+    },
+    {
+      "frame_id": 72,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[677.5, 363.0, 826.0, 554.0], [0.0, 322.0, 47.47, 539.0]]},
+        {"label": "referee", "bbox_xyxy": [[613.5, 204.5, 673.5, 333.0]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 366.5, 823.5, 451.5]]},
+        {"label": "ball", "bbox_xyxy": [[1.45, 326.1, 4.78, 329.42]]}
+      ]
+    },
+    {
+      "frame_id": 73,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[670.5, 366.0, 818.0, 553.0], [0.0, 303.5, 26.8, 484.0]]},
+        {"label": "referee", "bbox_xyxy": [[614.0, 204.5, 673.0, 332.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 366.5, 823.5, 451.5]]}
+      ]
+    },
+    {
+      "frame_id": 74,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[669.0, 366.0, 817.0, 552.0], [0.05, 312.0, 19.33, 485.5]]},
+        {"label": "referee", "bbox_xyxy": [[614.0, 204.25, 673.0, 332.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 366.5, 823.5, 451.5]]}
+      ]
+    },
+    {
+      "frame_id": 75,
+      "annotations": [
+        {"label": "player", "bbox_xyxy": [[668.5, 366.0, 815.5, 551.0]]},
+        {"label": "referee", "bbox_xyxy": [[614.0, 204.25, 673.0, 332.5]]},
+        {"label": "table", "bbox_xyxy": [[450.0, 366.5, 823.5, 451.5]]}
+      ]
+    }
+  ]
+}

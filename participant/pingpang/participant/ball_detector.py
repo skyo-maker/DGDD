@@ -25,7 +25,6 @@ class BallDetector:
     def __init__(self, infer_fn, onnx_path: str | Path):
         self._infer = infer_fn
         self.onnx_path = Path(onnx_path)
-        self._blank = self._normalize(np.zeros((IN_H, IN_W, 3), np.uint8))
         self.reset()
 
     # ── 预处理 ──────────────────────────────────────────────────────────────
@@ -38,7 +37,7 @@ class BallDetector:
         return np.ascontiguousarray(x.transpose(2, 0, 1))
 
     def reset(self) -> None:
-        self._buf = [self._blank, self._blank]  # 预填 2 帧
+        self._buf = []
 
     # ── 推理 + 解码 ─────────────────────────────────────────────────────────
     def detect(self, frame_rgb: np.ndarray, orig_w: int, orig_h: int) -> dict | None:
@@ -47,7 +46,10 @@ class BallDetector:
 
     def build_input(self, frame_rgb: np.ndarray) -> np.ndarray:
         """CPU preprocessing can run ahead of the single GPU inference worker."""
-        self._buf.append(self._normalize(frame_rgb))
+        frame = self._normalize(frame_rgb)
+        if not self._buf:
+            self._buf = [frame, frame]  # New A: pad with the first real image of this shot.
+        self._buf.append(frame)
         self._buf = self._buf[-3:]
         return np.concatenate(self._buf, axis=0)[None]
 

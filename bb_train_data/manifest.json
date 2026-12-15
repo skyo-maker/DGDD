@@ -1,0 +1,692 @@
+{
+ "name": "basketball-player-tracking",
+ "created": "2026-08-31",
+ "counts": {
+  "videos": 68,
+  "games": 34,
+  "boxes": 404797,
+  "tracks": 815
+ },
+ "videos": [
+  {
+   "video_id": "太阳vs步行者_seg1_main",
+   "path": "videos/2025-26NBA_常规赛_太阳vs步行者_刘圳展_seg1_main.mp4",
+   "game": "太阳vs步行者",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "太阳vs步行者_seg2_switch",
+   "path": "videos/2025-26NBA_常规赛_太阳vs步行者_刘圳展_seg2_switch.mp4",
+   "game": "太阳vs步行者",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "奇才vs热火_seg1_switch",
+   "path": "videos/2025-26NBA_常规赛_奇才vs热火_金哲豪_seg1_switch.mp4",
+   "game": "奇才vs热火",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "奇才vs热火_seg2_main",
+   "path": "videos/2025-26NBA_常规赛_奇才vs热火_金哲豪_seg2_main.mp4",
+   "game": "奇才vs热火",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "奇才vs骑士_seg2_main",
+   "path": "videos/2025-26NBA_常规赛_奇才vs骑士_孙博_seg2_main.mp4",
+   "game": "奇才vs骑士",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "奇才vs骑士_seg3_switch",
+   "path": "videos/2025-26NBA_常规赛_奇才vs骑士_孙博_seg3_switch.mp4",
+   "game": "奇才vs骑士",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "尼克斯vs76人_seg1_main",
+   "path": "videos/2025-26NBA_常规赛_尼克斯vs76人_周赫_seg1_main.mp4",
+   "game": "尼克斯vs76人",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "尼克斯vs76人_seg2_switch",
+   "path": "videos/2025-26NBA_常规赛_尼克斯vs76人_周赫_seg2_switch.mp4",
+   "game": "尼克斯vs76人",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "快船vs雄鹿_seg1_switch",
+   "path": "videos/2025-26NBA_常规赛_快船vs雄鹿_盛哲_seg1_switch.mp4",
+   "game": "快船vs雄鹿",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "快船vs雄鹿_seg3_main",
+   "path": "videos/2025-26NBA_常规赛_快船vs雄鹿_盛哲_seg3_main.mp4",
+   "game": "快船vs雄鹿",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "掘金vs雄鹿_seg1_switch",
+   "path": "videos/2025-26NBA_常规赛_掘金vs雄鹿_刘圳展_seg1_switch.mp4",
+   "game": "掘金vs雄鹿",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "掘金vs雄鹿_seg2_main",
+   "path": "videos/2025-26NBA_常规赛_掘金vs雄鹿_刘圳展_seg2_main.mp4",
+   "game": "掘金vs雄鹿",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "掘金vs马刺_seg1_main",
+   "path": "videos/2025-26NBA_常规赛_掘金vs马刺_邵化谦、季孟年_seg1_main.mp4",
+   "game": "掘金vs马刺",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "掘金vs马刺_seg3_switch",
+   "path": "videos/2025-26NBA_常规赛_掘金vs马刺_邵化谦、季孟年_seg3_switch.mp4",
+   "game": "掘金vs马刺",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "森林狼vs奇才_seg2_main",
+   "path": "videos/2025-26NBA_常规赛_森林狼vs奇才_盛哲_seg2_main.mp4",
+   "game": "森林狼vs奇才",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "森林狼vs奇才_seg3_switch",
+   "path": "videos/2025-26NBA_常规赛_森林狼vs奇才_盛哲_seg3_switch.mp4",
+   "game": "森林狼vs奇才",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "森林狼vs独行侠_seg1_switch",
+   "path": "videos/2025-26NBA_常规赛_森林狼vs独行侠_王冠证_seg1_switch.mp4",
+   "game": "森林狼vs独行侠",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "森林狼vs独行侠_seg2_main",
+   "path": "videos/2025-26NBA_常规赛_森林狼vs独行侠_王冠证_seg2_main.mp4",
+   "game": "森林狼vs独行侠",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "活塞vs猛龙_seg2_main",
+   "path": "videos/2025-26NBA_常规赛_活塞vs猛龙_刘芳宇_seg2_main.mp4",
+   "game": "活塞vs猛龙",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "活塞vs猛龙_seg3_switch",
+   "path": "videos/2025-26NBA_常规赛_活塞vs猛龙_刘芳宇_seg3_switch.mp4",
+   "game": "活塞vs猛龙",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "湖人vs黄蜂_seg2_switch",
+   "path": "videos/2025-26NBA_常规赛_湖人vs黄蜂_孙博、马健、曾令旭、裴优_seg2_switch.mp4",
+   "game": "湖人vs黄蜂",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "湖人vs黄蜂_seg3_main",
+   "path": "videos/2025-26NBA_常规赛_湖人vs黄蜂_孙博、马健、曾令旭、裴优_seg3_main.mp4",
+   "game": "湖人vs黄蜂",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "火箭vs尼克斯_seg2_main",
+   "path": "videos/2025-26NBA_常规赛_火箭vs尼克斯_邵化谦、闫宇峰、拜月宁_seg2_main.mp4",
+   "game": "火箭vs尼克斯",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "火箭vs尼克斯_seg3_switch",
+   "path": "videos/2025-26NBA_常规赛_火箭vs尼克斯_邵化谦、闫宇峰、拜月宁_seg3_switch.mp4",
+   "game": "火箭vs尼克斯",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "火箭vs热火_seg2_switch",
+   "path": "videos/2025-26NBA_常规赛_火箭vs热火_周鹏_seg2_switch.mp4",
+   "game": "火箭vs热火",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "火箭vs热火_seg3_main",
+   "path": "videos/2025-26NBA_常规赛_火箭vs热火_周鹏_seg3_main.mp4",
+   "game": "火箭vs热火",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "灰熊vs掘金_seg1_switch",
+   "path": "videos/2025-26NBA_常规赛_灰熊vs掘金_陈鑫隆_seg1_switch.mp4",
+   "game": "灰熊vs掘金",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "灰熊vs掘金_seg3_main",
+   "path": "videos/2025-26NBA_常规赛_灰熊vs掘金_陈鑫隆_seg3_main.mp4",
+   "game": "灰熊vs掘金",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "灰熊vs火箭_seg1_main",
+   "path": "videos/2025-26NBA_常规赛_灰熊vs火箭_连睿、周鹏_seg1_main.mp4",
+   "game": "灰熊vs火箭",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "灰熊vs火箭_seg3_switch",
+   "path": "videos/2025-26NBA_常规赛_灰熊vs火箭_连睿、周鹏_seg3_switch.mp4",
+   "game": "灰熊vs火箭",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "热火vs开拓者_seg2_main",
+   "path": "videos/2025-26NBA_常规赛_热火vs开拓者_庄宁宇、徐咏、王羽希_seg2_main.mp4",
+   "game": "热火vs开拓者",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "热火vs开拓者_seg3_switch",
+   "path": "videos/2025-26NBA_常规赛_热火vs开拓者_庄宁宇、徐咏、王羽希_seg3_switch.mp4",
+   "game": "热火vs开拓者",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "热火vs鹈鹕_seg1_main",
+   "path": "videos/2025-26NBA_常规赛_热火vs鹈鹕_王凯_seg1_main.mp4",
+   "game": "热火vs鹈鹕",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "热火vs鹈鹕_seg2_switch",
+   "path": "videos/2025-26NBA_常规赛_热火vs鹈鹕_王凯_seg2_switch.mp4",
+   "game": "热火vs鹈鹕",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "爵士vs奇才_seg2_main",
+   "path": "videos/2025-26NBA_常规赛_爵士vs奇才_董倡硕_seg2_main.mp4",
+   "game": "爵士vs奇才",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "爵士vs奇才_seg3_switch",
+   "path": "videos/2025-26NBA_常规赛_爵士vs奇才_董倡硕_seg3_switch.mp4",
+   "game": "爵士vs奇才",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "爵士vs湖人_seg2_switch",
+   "path": "videos/2025-26NBA_常规赛_爵士vs湖人_孙博、马健、佳依_seg2_switch.mp4",
+   "game": "爵士vs湖人",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "爵士vs湖人_seg3_main",
+   "path": "videos/2025-26NBA_常规赛_爵士vs湖人_孙博、马健、佳依_seg3_main.mp4",
+   "game": "爵士vs湖人",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "独行侠vs篮网_seg1_main",
+   "path": "videos/2025-26NBA_常规赛_独行侠vs篮网_王凯_seg1_main.mp4",
+   "game": "独行侠vs篮网",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "独行侠vs篮网_seg2_switch",
+   "path": "videos/2025-26NBA_常规赛_独行侠vs篮网_王凯_seg2_switch.mp4",
+   "game": "独行侠vs篮网",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "猛龙vs国王_seg1_main",
+   "path": "videos/2025-26NBA_常规赛_猛龙vs国王_徐秦威_seg1_main.mp4",
+   "game": "猛龙vs国王",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "猛龙vs国王_seg3_switch",
+   "path": "videos/2025-26NBA_常规赛_猛龙vs国王_徐秦威_seg3_switch.mp4",
+   "game": "猛龙vs国王",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "猛龙vs掘金_seg1_main",
+   "path": "videos/2025-26NBA_常规赛_猛龙vs掘金_吴博文_seg1_main.mp4",
+   "game": "猛龙vs掘金",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "猛龙vs掘金_seg2_switch",
+   "path": "videos/2025-26NBA_常规赛_猛龙vs掘金_吴博文_seg2_switch.mp4",
+   "game": "猛龙vs掘金",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "篮网vs国王_seg2_main",
+   "path": "videos/2025-26NBA_常规赛_篮网vs国王_贾磊_seg2_main.mp4",
+   "game": "篮网vs国王",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "篮网vs国王_seg3_switch",
+   "path": "videos/2025-26NBA_常规赛_篮网vs国王_贾磊_seg3_switch.mp4",
+   "game": "篮网vs国王",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "篮网vs猛龙_seg2_main",
+   "path": "videos/2025-26NBA_常规赛_篮网vs猛龙_董倡硕_seg2_main.mp4",
+   "game": "篮网vs猛龙",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "篮网vs猛龙_seg3_switch",
+   "path": "videos/2025-26NBA_常规赛_篮网vs猛龙_董倡硕_seg3_switch.mp4",
+   "game": "篮网vs猛龙",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "老鹰vs骑士_seg2_switch",
+   "path": "videos/2025-26NBA_常规赛_老鹰vs骑士_姜帆、周赫_seg2_switch.mp4",
+   "game": "老鹰vs骑士",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "老鹰vs骑士_seg3_main",
+   "path": "videos/2025-26NBA_常规赛_老鹰vs骑士_姜帆、周赫_seg3_main.mp4",
+   "game": "老鹰vs骑士",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "雄鹿vs76人_seg2_main",
+   "path": "videos/2025-26NBA_常规赛_雄鹿vs76人_王琰博_seg2_main.mp4",
+   "game": "雄鹿vs76人",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "雄鹿vs76人_seg3_switch",
+   "path": "videos/2025-26NBA_常规赛_雄鹿vs76人_王琰博_seg3_switch.mp4",
+   "game": "雄鹿vs76人",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "雄鹿vs魔术_seg2_switch",
+   "path": "videos/2025-26NBA_常规赛_雄鹿vs魔术_罗森_seg2_switch.mp4",
+   "game": "雄鹿vs魔术",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "雄鹿vs魔术_seg3_main",
+   "path": "videos/2025-26NBA_常规赛_雄鹿vs魔术_罗森_seg3_main.mp4",
+   "game": "雄鹿vs魔术",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "雷霆vs魔术_seg2_main",
+   "path": "videos/2025-26NBA_常规赛_雷霆vs魔术_罗森_seg2_main.mp4",
+   "game": "雷霆vs魔术",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "雷霆vs魔术_seg3_switch",
+   "path": "videos/2025-26NBA_常规赛_雷霆vs魔术_罗森_seg3_switch.mp4",
+   "game": "雷霆vs魔术",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "马刺vs勇士_seg2_switch",
+   "path": "videos/2025-26NBA_常规赛_马刺vs勇士_姜帆、马健、裴优_seg2_switch.mp4",
+   "game": "马刺vs勇士",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "马刺vs勇士_seg3_main",
+   "path": "videos/2025-26NBA_常规赛_马刺vs勇士_姜帆、马健、裴优_seg3_main.mp4",
+   "game": "马刺vs勇士",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "马刺vs活塞_seg2_main",
+   "path": "videos/2025-26NBA_常规赛_马刺vs活塞_王晓晨_seg2_main.mp4",
+   "game": "马刺vs活塞",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "马刺vs活塞_seg3_switch",
+   "path": "videos/2025-26NBA_常规赛_马刺vs活塞_王晓晨_seg3_switch.mp4",
+   "game": "马刺vs活塞",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "骑士vs鹈鹕_seg2_switch",
+   "path": "videos/2025-26NBA_常规赛_骑士vs鹈鹕_吴博文_seg2_switch.mp4",
+   "game": "骑士vs鹈鹕",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "骑士vs鹈鹕_seg3_main",
+   "path": "videos/2025-26NBA_常规赛_骑士vs鹈鹕_吴博文_seg3_main.mp4",
+   "game": "骑士vs鹈鹕",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "魔术vs爵士_seg1_switch",
+   "path": "videos/2025-26NBA_常规赛_魔术vs爵士_罗森_seg1_switch.mp4",
+   "game": "魔术vs爵士",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "魔术vs爵士_seg3_main",
+   "path": "videos/2025-26NBA_常规赛_魔术vs爵士_罗森_seg3_main.mp4",
+   "game": "魔术vs爵士",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "鹈鹕vs公牛_seg1_main",
+   "path": "videos/2025-26NBA_常规赛_鹈鹕vs公牛_吴博文_seg1_main.mp4",
+   "game": "鹈鹕vs公牛",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "鹈鹕vs公牛_seg3_switch",
+   "path": "videos/2025-26NBA_常规赛_鹈鹕vs公牛_吴博文_seg3_switch.mp4",
+   "game": "鹈鹕vs公牛",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "鹈鹕vs森林狼_seg1_main",
+   "path": "videos/2025-26NBA_常规赛_鹈鹕vs森林狼_盛哲_seg1_main.mp4",
+   "game": "鹈鹕vs森林狼",
+   "cam": "main",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  },
+  {
+   "video_id": "鹈鹕vs森林狼_seg3_switch",
+   "path": "videos/2025-26NBA_常规赛_鹈鹕vs森林狼_盛哲_seg3_switch.mp4",
+   "game": "鹈鹕vs森林狼",
+   "cam": "switch",
+   "fps": 25.0,
+   "width": 1920,
+   "height": 1080,
+   "n_frames": 750
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>弧线 · 乒乓球三维复盘</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="mast">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i></span><b>弧线</b><span class="brand-en">RALLY 3D</span></div>
+    <nav aria-label="工作台"><button class="nav-current" id="home">回合复盘</button><button id="library">视频库</button></nav>
+    <button class="primary import" id="import"><span data-icon="plus"></span>处理视频</button>
+  </header>
+  <main>
+    <section class="titlebar">
+      <div class="clip-title"><p class="eyebrow" id="clip-origin">本地比赛视频</p><h1 id="clip-title">三维回合复盘</h1><p id="clip-meta" class="clip-meta">正在读取本地回合…</p></div>
+      <button class="secondary" id="edit" disabled><span data-icon="target"></span>校准与修正</button>
+    </section>
+    <p id="notice" role="status" hidden></p>
+    <div class="desk">
+      <section class="card scene-card" aria-label="三维球路">
+        <div class="card-head"><h2><span class="accent-line"></span>三维球路</h2>
+          <label class="switch-label continuous" title="关闭后逐帧查看原始三维拟合和接地骨架"><input type="checkbox" id="continuous" checked>连续观赛</label>
+          <div class="view-tabs" aria-label="场景视角"><button data-view="orbit" aria-pressed="true">自由</button><button data-view="top" aria-pressed="false">俯视</button><button data-view="side" aria-pressed="false">侧视</button></div>
+        </div>
+        <div class="viewport" id="viewport">
+          <canvas id="scene" aria-label="三维球台和本回合球路。可拖动旋转，滚轮缩放。"></canvas>
+          <div class="viewport-label"><span class="status-dot"></span><span id="scene-state">等待载入</span></div>
+          <div class="stage-buttons">
+            <button class="iconbtn" id="layers-toggle" title="图层" aria-label="图层" aria-expanded="false"><span data-icon="layers"></span></button>
+            <button class="iconbtn" id="expand" title="全屏" aria-label="全屏"><span data-icon="expand"></span></button>
+          </div>
+          <div class="layers" id="layers" hidden>
+            <label><input type="checkbox" id="show-path" checked>完整球路</label>
+            <label><input type="checkbox" id="show-events" checked>推定落点</label>
+            <label><input type="checkbox" id="show-players" checked>选手位置</label>
+            <label><input type="checkbox" id="show-pose" checked>选手骨架</label>
+          </div>
+          <div class="scene-empty" id="scene-empty" hidden></div>
+          <div class="legend"><span><i class="key ball"></i>球路</span><span id="sensitive-legend" hidden><i class="key sensitive"></i>深度敏感</span><span id="extra-legend" hidden><i class="key extra"></i>补全</span><span><i class="key bounce"></i>推定落点</span></div>
+          <div class="gesture">拖动旋转 · 滚轮缩放</div>
+        </div>
+        <div class="coords"><span class="coord-title"><span data-icon="crosshair"></span><span id="coordinate-mode">观赛球心</span></span><span><b>X</b><output id="coord-x">—</output></span><span><b>Y</b><output id="coord-y">—</output></span><span><b>Z</b><output id="coord-z">—</output></span><small>m</small></div>
+      </section>
+      <div class="rail">
+        <section class="card source-card">
+          <div class="card-head"><h2><span class="accent-line"></span>原始画面</h2><label class="switch-label"><input id="overlay" type="checkbox" checked>观测叠加</label></div>
+          <div class="video-wrap" id="video-wrap"><video id="video" muted playsinline preload="auto"></video><img id="still" alt="原视频帧" hidden><canvas id="overlay-canvas" aria-hidden="true"></canvas><span class="frame-badge" id="source-frame">F —</span></div>
+        </section>
+        <section class="card info-card">
+          <div class="card-head"><h2><span class="accent-line"></span>回合数据</h2><button id="quality-toggle" class="textbtn" aria-expanded="false">质量详情<span data-icon="chevron"></span></button></div>
+          <div class="metrics"><div><output id="count-2d">—</output><small>二维观测帧</small></div><div><output id="count-3d">—</output><small id="count-label">观赛球路帧</small></div><div><output id="count-events">—</output><small>推定落点</small></div></div>
+          <div class="quality" id="quality" hidden><p id="frame-quality"></p><div id="quality-notes"></div><a id="export-json" download="replay.json">导出回合 JSON</a></div>
+        </section>
+      </div>
+    </div>
+    <section class="card transport" aria-label="同步播放">
+      <div class="transport-head"><h2>回放时间轴</h2><span class="timecode"><b id="time-now">0:00.00</b> / <span id="time-end">0:00.00</span></span></div>
+      <div class="scrub-wrap"><canvas id="track-strip" aria-hidden="true"></canvas><input id="scrub" type="range" min="0" max="0" value="0" aria-label="回放帧" disabled></div>
+      <div class="transport-bottom">
+        <div class="player-controls"><button class="play" id="play" aria-label="播放" title="播放 / 暂停（空格）" disabled><span data-icon="play"></span></button><button class="step" id="prev" aria-label="上一帧" title="上一帧（←）" disabled><span data-icon="prev"></span></button><button class="step" id="next" aria-label="下一帧" title="下一帧（→）" disabled><span data-icon="next"></span></button><label class="rate"><select id="rate" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></div>
+        <div class="timeline-key"><span><i class="key availability"></i>三维拟合</span><span id="extra-tick"><i class="key availability extra"></i>观赛补全</span><span><i class="key event-tick"></i>推定落点</span></div>
+        <div class="frame-counter"><span>帧</span><output id="frame-index">—</output></div>
+      </div>
+    </section>
+    <section class="events-section"><div class="events-heading"><h2>落点索引</h2><small id="event-meta">按发生顺序</small></div><div class="event-list" id="event-list"></div></section>
+  </main>
+  <dialog id="library-dialog" class="dialog library-dialog">
+    <div class="modal-head"><h2 id="library-title">视频库</h2><button class="iconbtn" data-close aria-label="关闭"><span data-icon="close"></span></button></div>
+    <div class="modal-body"><h3>已处理回合</h3><div id="sessions-list" class="scroll-list"></div>
+      <h3>处理新视频</h3><form id="process-form"><label class="field">项目视频<select id="source-select"></select></label><label class="field">或输入本机视频路径<input id="source-path" type="text" placeholder="D:\比赛视频\回合.mp4" autocomplete="off"></label><button class="primary" type="submit"><span data-icon="plus"></span>开始处理</button></form>
+    </div>
+  </dialog>
+  <dialog id="edit-dialog" class="dialog edit-dialog">
+    <div class="modal-head"><h2>校准与修正</h2><button class="iconbtn" data-close aria-label="关闭"><span data-icon="close"></span></button></div>
+    <div class="modal-body">
+      <div class="editor-tabs"><button data-edit="corners" aria-pressed="true">球台四角</button><button data-edit="ball" aria-pressed="false">逐帧球心</button><button data-edit="contact" aria-pressed="false">触台事件</button></div>
+      <p id="edit-help"></p>
+      <div class="editor-frame" id="editor-frame"><img id="edit-image" alt="点击本帧进行人工修正" draggable="false"><canvas id="edit-canvas"></canvas></div>
+      <div class="editor-timeline"><button class="step" id="edit-prev" aria-label="上一帧"><span data-icon="prev"></span></button><input type="range" id="edit-scrub" min="0" value="0" aria-label="选择修正帧"><button class="step" id="edit-next" aria-label="下一帧"><span data-icon="next"></span></button><span id="edit-frame-no"></span></div>
+      <div class="edit-actions"><button class="secondary" id="undo">撤销上次编辑</button><button class="secondary" id="auto-corners" hidden>按此帧自动标定并保存</button><button class="secondary" id="remove-ball" hidden>移除此帧球点</button><button class="primary" id="apply" disabled>保存并重新计算</button></div>
+    </div>
+  </dialog>
+  <dialog id="job-dialog" class="dialog job-dialog"><div class="modal-head"><h2 id="job-title">正在处理视频</h2><button class="iconbtn" id="job-close" aria-label="关闭" hidden><span data-icon="close"></span></button></div><div class="modal-body"><progress id="progress" max="1"></progress><p id="job-message" role="status"></p></div></dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

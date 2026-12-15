@@ -14,23 +14,36 @@ GT = defaultdict(list)
 for g in records(DATA/'gt_public.jsonl'):
     GT[g['video_id']].append(g)
 
-def score(pred, fps=None):
+def score_counts(pred, truth, ignore_mode='any'):
+    """Same maximum matching for historical V2 and the 85-point evaluation."""
+    if ignore_mode not in {'any', 'one_to_one', 'none'}:
+        raise ValueError(f'Unknown ignore mode: {ignore_mode}')
     stats = defaultdict(lambda: dict(tp=0,fp=0,fn=0,ignored=0))
     by_video = {}
     for v in MANIFEST:
         vid = v['video_id']
         pp = pred.get(vid,[])
-        gg = [g for g in GT[vid] if g.get('valid',True)]
-        invalid = [g for g in GT[vid] if not g.get('valid',True)]
+        gg = [g for g in truth[vid] if g.get('valid',True)]
+        invalid = [g for g in truth[vid] if not g.get('valid',True)]
         matched = max_matching(pp,gg)
-        ignored = sum(any(hit(p,g) for g in invalid) for i,p in enumerate(pp) if i not in matched)
+        left = [p for i,p in enumerate(pp) if i not in matched]
+        if ignore_mode == 'any':
+            ignored = sum(any(hit(p,g) for g in invalid) for p in left)
+        elif ignore_mode == 'one_to_one':
+            ignored = len(max_matching(left, invalid))
+        else:
+            ignored = 0
         rec = dict(tp=len(matched),fp=len(pp)-len(matched)-ignored,fn=len(gg)-len(matched),ignored=ignored)
         by_video[vid]=rec
         for k in rec: stats[v['angle']][k]+=rec[k]
     for r in stats.values():
         r['f1']=2*r['tp']/max(1,2*r['tp']+r['fp']+r['fn'])
-    accuracy = 25*sum(r['f1'] for r in stats.values())
-    result = dict(by_angle=dict(stats),by_video=by_video,accuracy=accuracy)
+    return dict(by_angle=dict(stats), by_video=by_video)
+
+def score(pred, fps=None):
+    result = score_counts(pred, GT)
+    accuracy = 25*sum(r['f1'] for r in result['by_angle'].values())
+    result['accuracy'] = accuracy
     if fps is not None:
         effective = fps*4
         speed = min(25,max(0,1+(effective-1)*24/49))

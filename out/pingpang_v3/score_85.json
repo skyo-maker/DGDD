@@ -1,0 +1,127 @@
+{
+  "accuracy_85": 80.92555014430015,
+  "by_angle": {
+    "0\u5ea6": {
+      "tp": 20,
+      "fp": 1,
+      "fn": 1,
+      "ignored": 1,
+      "f1": 0.9523809523809523
+    },
+    "45\u5ea6": {
+      "tp": 36,
+      "fp": 3,
+      "fn": 2,
+      "ignored": 0,
+      "f1": 0.935064935064935
+    },
+    "90\u5ea6": {
+      "tp": 31,
+      "fp": 0,
+      "fn": 2,
+      "ignored": 2,
+      "f1": 0.96875
+    }
+  },
+  "by_video": {
+    "v000001": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000010": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 1
+    },
+    "v000019": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000028": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 1,
+      "ignored": 0
+    },
+    "v000037": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000038": {
+      "tp": 6,
+      "fp": 2,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000047": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000057": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000066": {
+      "tp": 6,
+      "fp": 1,
+      "fn": 1,
+      "ignored": 0
+    },
+    "v000075": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000085": {
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000094": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "ignored": 0
+    },
+    "v000095": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 0
+    },
+    "v000106": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 2,
+      "ignored": 0
+    },
+    "v000117": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "ignored": 2
+    }
+  },
+  "transform": "original",
+  "ignore_sensitivity_85": {
+    "one_to_one": 80.92555014430015,
+    "none": 79.46625725695493
+  },
+  "infer_fps": 35.3,
+  "clears_local_speed_gate": true,
+  "conditional_total": 95.92555014430015,
+  "prediction_sha256": "de6c9c343492402a8c40a0482f2872e635ae2a7b506faa8b9ff04fffb0c693ce"
+}

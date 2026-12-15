@@ -1,0 +1,71 @@
+{
+  "clips": 154,
+  "gaps": {
+    "1": {
+      "all": {
+        "windows": 6653,
+        "masked_frames": 6653,
+        "p50_endpoint_span_ms": 66.7333333333333,
+        "last_center_hit10_720": 2034,
+        "linear_hit5_720": 5649,
+        "linear_hit10_720": 6217,
+        "linear_p50_error_720": 1.5858830347790067,
+        "linear_p90_error_720": 7.0716409393256265
+      },
+      "endpoints_10px_apart": {
+        "windows": 5678,
+        "masked_frames": 5678,
+        "p50_endpoint_span_ms": 66.7333333333333,
+        "last_center_hit10_720": 1089,
+        "linear_hit5_720": 4739,
+        "linear_hit10_720": 5268,
+        "linear_p50_error_720": 1.7367614550594865,
+        "linear_p90_error_720": 7.620745789957336
+      }
+    },
+    "3": {
+      "all": {
+        "windows": 3826,
+        "masked_frames": 11478,
+        "p50_endpoint_span_ms": 133.4666666666666,
+        "last_center_hit10_720": 2202,
+        "linear_hit5_720": 6796,
+        "linear_hit10_720": 9305,
+        "linear_p50_error_720": 3.950316443020767,
+        "linear_p90_error_720": 16.183494933676524
+      },
+      "endpoints_10px_apart": {
+        "windows": 3522,
+        "masked_frames": 10566,
+        "p50_endpoint_span_ms": 133.4666666666666,
+        "last_center_hit10_720": 1366,
+        "linear_hit5_720": 5985,
+        "linear_hit10_720": 8452,
+        "linear_p50_error_720": 4.249049155845881,
+        "linear_p90_error_720": 16.66443331308662
+      }
+    },
+    "5": {
+      "all": {
+        "windows": 2621,
+        "masked_frames": 13105,
+        "p50_endpoint_span_ms": 200.20000000000002,
+        "last_center_hit10_720": 1908,
+        "linear_hit5_720": 4863,
+        "linear_hit10_720": 8036,
+        "linear_p50_error_720": 7.404165588069676,
+        "linear_p90_error_720": 28.01212444293416
+      },
+      "endpoints_10px_apart": {
+        "windows": 2459,
+        "masked_frames": 12295,
+        "p50_endpoint_span_ms": 200.2,
+        "last_center_hit10_720": 1147,
+        "linear_hit5_720": 4143,
+        "linear_hit10_720": 7258,
+        "linear_p50_error_720": 7.937187614150436,
+        "linear_p90_error_720": 29.08732861064023
+      }
+    }
+  }
+}

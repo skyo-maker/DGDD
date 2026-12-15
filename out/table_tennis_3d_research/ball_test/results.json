@@ -1,0 +1,129 @@
+{
+  "weight_sha256": "a5a467f134ae7e2fc5679e395dca9af12b6dfcc65cee51e633c465beb0c61543",
+  "onnxruntime": "1.18.1",
+  "provider": "CPUExecutionProvider",
+  "pyav": "18.1.0",
+  "opencv": "4.10.0",
+  "videos": {
+    "03_002": {
+      "middle": {
+        "frames": 122,
+        "labeled": 108,
+        "found_on_labeled": 107,
+        "hit5_720": 105,
+        "hit10_720": 107,
+        "p50_error_720_detected": 1.3366730153951278,
+        "p90_error_720_detected": 2.0982098794712276,
+        "unlabeled_with_prediction": 0,
+        "longest_labeled_miss_run": 1
+      },
+      "vote": {
+        "frames": 122,
+        "labeled": 108,
+        "found_on_labeled": 108,
+        "hit5_720": 108,
+        "hit10_720": 108,
+        "p50_error_720_detected": 1.2682113856744421,
+        "p90_error_720_detected": 1.8596691139435217,
+        "unlabeled_with_prediction": 3,
+        "longest_labeled_miss_run": 0
+      }
+    },
+    "11_002": {
+      "middle": {
+        "frames": 116,
+        "labeled": 114,
+        "found_on_labeled": 110,
+        "hit5_720": 107,
+        "hit10_720": 110,
+        "p50_error_720_detected": 1.3604411990347398,
+        "p90_error_720_detected": 2.6977218130505736,
+        "unlabeled_with_prediction": 2,
+        "longest_labeled_miss_run": 2
+      },
+      "vote": {
+        "frames": 116,
+        "labeled": 114,
+        "found_on_labeled": 113,
+        "hit5_720": 110,
+        "hit10_720": 112,
+        "p50_error_720_detected": 1.3459275594190907,
+        "p90_error_720_detected": 3.1053193815306965,
+        "unlabeled_with_prediction": 2,
+        "longest_labeled_miss_run": 1
+      }
+    },
+    "20_002": {
+      "middle": {
+        "frames": 328,
+        "labeled": 323,
+        "found_on_labeled": 318,
+        "hit5_720": 287,
+        "hit10_720": 309,
+        "p50_error_720_detected": 1.7578320386542305,
+        "p90_error_720_detected": 4.816792587394285,
+        "unlabeled_with_prediction": 5,
+        "longest_labeled_miss_run": 2
+      },
+      "vote": {
+        "frames": 328,
+        "labeled": 323,
+        "found_on_labeled": 323,
+        "hit5_720": 291,
+        "hit10_720": 314,
+        "p50_error_720_detected": 1.5227402697690107,
+        "p90_error_720_detected": 4.8696547122771525,
+        "unlabeled_with_prediction": 5,
+        "longest_labeled_miss_run": 0
+      }
+    },
+    "24_002": {
+      "middle": {
+        "frames": 140,
+        "labeled": 133,
+        "found_on_labeled": 125,
+        "hit5_720": 119,
+        "hit10_720": 120,
+        "p50_error_720_detected": 0.7593941054799211,
+        "p90_error_720_detected": 2.275036131735517,
+        "unlabeled_with_prediction": 1,
+        "longest_labeled_miss_run": 3
+      },
+      "vote": {
+        "frames": 140,
+        "labeled": 133,
+        "found_on_labeled": 130,
+        "hit5_720": 122,
+        "hit10_720": 122,
+        "p50_error_720_detected": 0.7625050802697144,
+        "p90_error_720_detected": 2.3162848177959257,
+        "unlabeled_with_prediction": 6,
+        "longest_labeled_miss_run": 2
+      }
+    }
+  },
+  "all": {
+    "middle": {
+      "frames": 706,
+      "labeled": 678,
+      "found_on_labeled": 660,
+      "hit5_720": 618,
+      "hit10_720": 646,
+      "p50_error_720_detected": 1.3422177922256848,
+      "p90_error_720_detected": 4.287715997508103,
+      "unlabeled_with_prediction": 8,
+      "longest_labeled_miss_run": 3
+    },
+    "vote": {
+      "frames": 706,
+      "labeled": 678,
+      "found_on_labeled": 674,
+      "hit5_720": 631,
+      "hit10_720": 656,
+      "p50_error_720_detected": 1.262645136566678,
+      "p90_error_720_detected": 3.9206080626530064,
+      "unlabeled_with_prediction": 16,
+      "longest_labeled_miss_run": 2
+    }
+  }
+}

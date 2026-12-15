@@ -1,0 +1,228 @@
+{
+ "status": "ok",
+ "started_at": "2026-12-11T19:36:02",
+ "videos": [
+  {
+   "video_id": "v000001",
+   "status": "ok",
+   "frames": 125,
+   "predictions": 6,
+   "sec": 4.17,
+   "fps": 30.0,
+   "decode_sec": 1.41,
+   "solution_sec": 2.75,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000010",
+   "status": "ok",
+   "frames": 116,
+   "predictions": 3,
+   "sec": 3.28,
+   "fps": 35.4,
+   "decode_sec": 1.18,
+   "solution_sec": 2.08,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000019",
+   "status": "ok",
+   "frames": 178,
+   "predictions": 6,
+   "sec": 5.02,
+   "fps": 35.5,
+   "decode_sec": 2.03,
+   "solution_sec": 2.97,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000028",
+   "status": "ok",
+   "frames": 101,
+   "predictions": 4,
+   "sec": 2.92,
+   "fps": 34.6,
+   "decode_sec": 1.12,
+   "solution_sec": 1.8,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000037",
+   "status": "ok",
+   "frames": 95,
+   "predictions": 4,
+   "sec": 2.83,
+   "fps": 33.6,
+   "decode_sec": 1.2,
+   "solution_sec": 1.63,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000038",
+   "status": "ok",
+   "frames": 197,
+   "predictions": 7,
+   "sec": 6.89,
+   "fps": 28.6,
+   "decode_sec": 3.32,
+   "solution_sec": 3.56,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000047",
+   "status": "ok",
+   "frames": 89,
+   "predictions": 3,
+   "sec": 2.83,
+   "fps": 31.4,
+   "decode_sec": 0.92,
+   "solution_sec": 1.89,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000057",
+   "status": "ok",
+   "frames": 131,
+   "predictions": 7,
+   "sec": 3.51,
+   "fps": 37.3,
+   "decode_sec": 1.15,
+   "solution_sec": 2.35,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000066",
+   "status": "ok",
+   "frames": 113,
+   "predictions": 7,
+   "sec": 3.12,
+   "fps": 36.2,
+   "decode_sec": 1.17,
+   "solution_sec": 1.95,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000075",
+   "status": "ok",
+   "frames": 68,
+   "predictions": 4,
+   "sec": 1.95,
+   "fps": 34.9,
+   "decode_sec": 0.69,
+   "solution_sec": 1.25,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000085",
+   "status": "ok",
+   "frames": 208,
+   "predictions": 6,
+   "sec": 5.95,
+   "fps": 35.0,
+   "decode_sec": 2.41,
+   "solution_sec": 3.53,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000094",
+   "status": "ok",
+   "frames": 98,
+   "predictions": 4,
+   "sec": 2.72,
+   "fps": 36.0,
+   "decode_sec": 0.99,
+   "solution_sec": 1.73,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000095",
+   "status": "ok",
+   "frames": 221,
+   "predictions": 15,
+   "sec": 5.91,
+   "fps": 37.4,
+   "decode_sec": 2.1,
+   "solution_sec": 3.81,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000106",
+   "status": "ok",
+   "frames": 191,
+   "predictions": 9,
+   "sec": 5.17,
+   "fps": 36.9,
+   "decode_sec": 1.91,
+   "solution_sec": 3.26,
+   "write_sec": 0.0
+  },
+  {
+   "video_id": "v000117",
+   "status": "ok",
+   "frames": 178,
+   "predictions": 9,
+   "sec": 4.86,
+   "fps": 36.6,
+   "decode_sec": 1.73,
+   "solution_sec": 3.13,
+   "write_sec": 0.0
+  }
+ ],
+ "totals": {
+  "videos": 15,
+  "ok": 15,
+  "failed": 0,
+  "skipped": 0,
+  "cpu_fallback": 0,
+  "frames": 2109,
+  "predictions": 94
+ },
+ "finished_at": "2026-12-11T19:38:00",
+ "solution_info": {
+  "backend": "gpu_onnxruntime_local",
+  "table_backend": "gpu_onnxruntime_local",
+  "event_method": "shot_local_adaptive_ballistics_v3",
+  "geometry": "trained_resnet18_fpn_table_roi",
+  "pipeline": "single_gpu_worker_depth_3",
+  "config": {
+   "fit_half_window": 2.5,
+   "max_side_span": 3.5,
+   "min_point_confidence": 0.65,
+   "outlier_max_deviation": 90.0,
+   "max_post_contact_vy": 25.0,
+   "dead_ball_gap_frames": 20.0,
+   "frame_round_delta": 0.15,
+   "use_same_half_filter": true,
+   "use_shot_cut_reset": true,
+   "gravity_regularization": 4.0,
+   "min_vertical_impulse": 15.0,
+   "max_fit_error": 6.0,
+   "polygon_margin": 20.0,
+   "table_interval": 20
+  },
+  "evaluation_transform": "horizontal_mirror"
+ },
+ "timing": {
+  "prepare_sec": 57.0,
+  "engine_build_sec": 0.0,
+  "infer_sec": 61.1,
+  "total_sec": 118.2
+ },
+ "performance": {
+  "total_frames": 2109,
+  "infer_sec": 61.1,
+  "infer_fps": 34.5,
+  "avg_video_fps": 34.6,
+  "p50_video_fps": 35.4,
+  "p90_video_fps": 37.3
+ },
+ "validation": {
+  "n_lines": 94,
+  "n_errors": 0,
+  "n_warnings": 0,
+  "errors": [],
+  "near_dup_examples": [],
+  "videos_with_predictions": 15
+ },
+ "output_size_gb": 0.0
+}

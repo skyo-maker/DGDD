@@ -5,12 +5,19 @@ __pycache__/
 /sport-base_v1/
 /out/*.zip
 
+# Local training videos and extracted frames.
+/bb_train_data/videos/
+/pp_train_data/rallies_videos/
+/pp_train_data.zip
+/dev_pingpang/table_frames.npz
+
 # Local dependencies and caches.
 /out/export_deps/
 /out/pydeps/
 /out/pydeps_gpu/
 /dev_pingpang/docs/.matplotlib/
 trt_cache/
+/out/rally3d/
 
 # Archived implementations from before V2.
 /dev_pingpang/reference_solution.py
