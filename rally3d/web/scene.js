@@ -71,6 +71,7 @@ export class ReplayScene {
         this.data = data;
         this.continuous = continuous;
         this.track = buildTrack(data.samples, continuous, data.events);
+        this.range = undefined;
         this.framing = [];
         for (const x of [-HALF_WIDTH, HALF_WIDTH])
             for (const y of [-HALF_LENGTH, HALF_LENGTH])
@@ -92,7 +93,22 @@ export class ReplayScene {
         this.setFrame(0);
         this.invalidate();
     }
-    setFrame(index) {
+    setFrame(index, range = null) {
+        if (this.range !== range) {
+            // Filter once when entering a rally. Redraws and scrubbing within
+            // it should not scan every event and every path in a long match.
+            this.range = range;
+            this.paths = this.track.paths;
+            this.events = this.data.events;
+            if (range) {
+                const from = this.data.byFrame.get(range.start_frame).t;
+                const to = this.data.byFrame.get(range.end_frame).t;
+                this.paths = this.paths.filter(path => path[0].t <= to && path.at(-1).t >= from)
+                    .map(path => path.filter(p => p.t >= from && p.t <= to)).filter(path => path.length);
+                this.events = this.events.filter(e => e.frame >= range.start_frame && e.frame <= range.end_frame);
+            }
+            this.dirty = true;
+        }
         this.current = index;
         this.time = this.data.samples[index].t;
         this.request();
@@ -101,7 +117,7 @@ export class ReplayScene {
         if (!this.continuous || !this.data)
             return;
         const s = this.data.samples[this.current], next = this.data.samples[this.current+1];
-        this.time = clamp(time, s.t, next?.t ?? s.t);
+        this.time = s.frame === this.range?.end_frame ? s.t : clamp(time, s.t, next?.t ?? s.t);
         this.request();
     }
     invalidate() { this.dirty = true; this.request(); }
@@ -321,7 +337,7 @@ export class ReplayScene {
     }
     overview(shot) {
         const ctx = this.g;
-        for (const path of this.track.paths) {
+        for (const path of this.paths) {
             if (path[0].shot !== shot)
                 continue;
             let start = 0;
@@ -340,7 +356,7 @@ export class ReplayScene {
     history(current, ball) {
         // The trail spans strokes and survives temporary loss, even on seek.
         const ctx = this.g, now = this.time;
-        for (const path of this.track.paths) {
+        for (const path of this.paths) {
             if (path[0].shot !== current.shot || path[0].t > now || path.at(-1).t < now - 1.25)
                 continue;
             let left = 0, right = path.length;
@@ -396,7 +412,7 @@ export class ReplayScene {
         const ball = this.continuous && a && b && a.chunk === b.chunk ? between(a, b, this.time) : a;
         this.history(current, ball);
         if (this.layers.events) {
-            for (const ev of this.data.events) {
+            for (const ev of this.events) {
                 if (!valid(ev.x, ev.y) || ev.type !== 'bounce' || this.data.byFrame.get(ev.frame)?.shot !== current.shot)
                     continue;
                 const p = [ev.x, ev.y, .004];

@@ -1,0 +1,6 @@
+# Local datasets, derived archives and downloadable references
+/*
+!/.gitignore
+!/README.md
+!/*.py
+!/checksums.sha256

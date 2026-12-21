@@ -4,6 +4,7 @@ __pycache__/
 # Local container image and generated packages.
 /sport-base_v1/
 /out/*.zip
+/out/final_objective/
 
 # Local training videos and extracted frames.
 /bb_train_data/videos/

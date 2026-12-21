@@ -32,13 +32,13 @@ export class Playback {
         else if (this.data)
             this.loadStill(this.index); });
         this.video.addEventListener('ended', () => {
-            if (this.playing)
+            if (this.playing && !this.finishRange(this.data.samples.length))
                 this.seek(this.data.samples.length - 1);
         });
         new ResizeObserver(() => this.drawOverlay()).observe(this.canvas);
         $('overlay').onchange = () => this.drawOverlay();
     }
-    setData(data) {
+    setData(data, openingRange = null) {
         this.pause(false);
         this.requestId++;
         this.jpegOnly = false;
@@ -55,8 +55,12 @@ export class Playback {
         this.video.load();
         // Open on a supported flight near the table. A visible player skeleton is
         // valuable context, especially when several fitted intervals are available.
-        let first = 0, bestScore = -Infinity;
+        let first = openingRange ? data.indices.get(openingRange.start_frame) : 0, bestScore = -Infinity;
         for (const [index, s] of data.samples.entries()) {
+            if (openingRange && s.frame < openingRange.start_frame)
+                continue;
+            if (openingRange && s.frame > openingRange.end_frame)
+                break;
             const point = viewPoint(s, this.continuous);
             if (!point)
                 continue;
@@ -135,6 +139,15 @@ export class Playback {
         if (this.playing && this.jpegOnly)
             this.startStillClock();
     }
+    finishRange(i) {
+        if (!this.playRange || i <= this.playRange.end)
+            return false;
+        const { next, end } = this.playRange;
+        this.seek(next ?? end);
+        if (next !== null)
+            this.toggle();
+        return true;
+    }
     async toggle() {
         if (!this.data)
             return;
@@ -142,7 +155,11 @@ export class Playback {
             this.pause();
             return;
         }
-        if (this.index === this.data.samples.length - 1)
+        if (this.playRange) {
+            const { start, end } = this.playRange;
+            if (this.index < start || this.index >= end)
+                this.seek(start);
+        } else if (this.index === this.data.samples.length - 1)
             this.seek(0);
         const token = ++this.run;
         this.playing = true;
@@ -162,12 +179,16 @@ export class Playback {
             this.still.hidden = true;
             const advance = t => {
                 const i = indexAt(this.data.samples, t);
+                if (this.finishRange(i) || (this.playRange && i < this.playRange.start))
+                    return;
                 this.displayIndex = i;
                 if (i !== this.index)
                     this.change(i);
                 this.drawOverlay();
             };
             advance(this.video.currentTime);
+            if (token !== this.run)
+                return;
             if (this.video.requestVideoFrameCallback) {
                 // Source overlays stay locked to decoded frames. Animate only
                 // the court between successive presentation timestamps.
@@ -176,6 +197,8 @@ export class Playback {
                     if (!this.playing || this.jpegOnly || token !== this.run)
                         return;
                     advance(meta.mediaTime);
+                    if (token !== this.run)
+                        return;
                     stamp = meta.mediaTime;
                     shown = meta.expectedDisplayTime;
                     this.video.requestVideoFrameCallback(tick);
@@ -194,6 +217,8 @@ export class Playback {
                     if (!this.playing || this.jpegOnly || token !== this.run)
                         return;
                     advance(this.video.currentTime);
+                    if (token !== this.run)
+                        return;
                     this.onTime(this.video.currentTime);
                     requestAnimationFrame(tick);
                 };
@@ -216,7 +241,9 @@ export class Playback {
                 return;
             const t = start + (performance.now() - now) * .001 * this.rate;
             const i = indexAt(this.data.samples, t), s = this.data.samples[i];
-            if (i === this.data.samples.length - 1) {
+            if (this.finishRange(t >= this.data.duration ? this.data.samples.length : i))
+                return;
+            if (i === this.data.samples.length - 1 && !this.playRange) {
                 this.seek(i);
                 return;
             }

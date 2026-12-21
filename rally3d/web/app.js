@@ -3,13 +3,15 @@ import { ReplayScene, fitCanvas, has3d, valid } from './scene.js';
 import { Playback } from './playback.js';
 import { Editor } from './editor.js';
 import { viewPoint } from './track.js';
+import { Watch } from './watch.js';
 for (const node of document.querySelectorAll('[data-icon]'))
     icon(node, node.dataset.icon);
 for (const button of document.querySelectorAll('[data-close]'))
     button.onclick = () => button.closest('dialog').close();
-let data = null, catalog = null, loadSequence = 0, eventButtons = [];
+let data = null, catalog = null, loadSequence = 0, eventButtons = new Map(), activeEvent = null;
 const scene = new ReplayScene($('scene'), () => setSelectedView('orbit'));
 const player = new Playback(updateFrame, time => scene.setTime(time));
+const watch = new Watch(player, drawStrip);
 const editor = new Editor((id, payload) => startJob('/api/sessions/' + encodeURIComponent(id) + '/refine', payload, '正在重新计算回合'));
 const stageState = {
     anchored: '落点约束', sensitive: '深度敏感', projected: '深度补全', bridge: '短时补球'
@@ -85,7 +87,11 @@ function updateFrame(index) {
     if (!data)
         return;
     const s = data.samples[index], p = viewPoint(s, scene.continuous);
-    scene.setFrame(index);
+    const previousRange = watch.range;
+    watch.update(s);
+    if (previousRange !== watch.range)
+        fillEventList();
+    scene.setFrame(index, watch.range);
     $('scrub').value = index;
     $('time-now').textContent = timecode(s.t);
     $('frame-index').textContent = s.frame + ' / ' + data.samples.at(-1).frame;
@@ -93,7 +99,8 @@ function updateFrame(index) {
     $('next').disabled = index === data.samples.length - 1;
     for (const c of ['x', 'y', 'z'])
         $('coord-' + c).textContent = Number.isFinite(p?.[c]) ? p[c].toFixed(2) : '—';
-    const phase = phaseName[s.phase] || '回放';
+    const opening = !p && watch.range?.landings?.[0]?.frame > s.frame && s.phase === 'ended';
+    const phase = opening ? '回合准备' : phaseName[s.phase] || '回放';
     const label = $('scene-state'), message = $('scene-empty');
     label.textContent = p ? phase + ' · ' + (stageState[p.kind] || '三维估计') : phase;
     label.parentElement.dataset.kind = !p ? 'idle' : isExtra(p) ? 'extra' : p.kind;
@@ -104,7 +111,7 @@ function updateFrame(index) {
             outside: '球已离开跟踪范围', ended: '暂未检测到下一板',
             uncalibrated: '请在「校准与修正」中标定球台四角'
         };
-        message.textContent = messages[s.phase] || (scene.continuous ?
+        message.textContent = opening ? '等待本回合球路' : messages[s.phase] || (scene.continuous ?
             '本帧缺少可靠的球点' : '本帧无三维拟合，可开启连续观赛');
     }
     const segment = data.segmentInfo.get(s.segment);
@@ -122,8 +129,12 @@ function updateFrame(index) {
     if (Number.isFinite(segment?.model_sensitivity_m))
         info.push('本段模型敏感度 ' + segment.model_sensitivity_m.toFixed(2) + ' m');
     $('frame-quality').textContent = info.join('　·　');
-    for (const { button, frame } of eventButtons)
-        button.classList.toggle('active', frame === s.frame);
+    const button = eventButtons.get(s.frame);
+    if (activeEvent !== button) {
+        activeEvent?.classList.remove('active');
+        button?.classList.add('active');
+        activeEvent = button;
+    }
 }
 function drawStrip() {
     const { ctx, width, height } = fitCanvas($('track-strip'));
@@ -136,6 +147,11 @@ function drawStrip() {
     if (!data)
         return;
     const n = data.samples.length, px = i => i / Math.max(1, n - 1) * width;
+    for (const [i, r] of watch.rallies.entries()) {
+        const left = px(data.indices.get(r.start_frame)), right = px(data.indices.get(r.end_frame));
+        ctx.fillStyle = r.result === 'skip' ? '#424a46' : i === watch.position?.current ? '#d4f47b' : '#658e80';
+        ctx.fillRect(left, y + 7, Math.max(1, right - left - 1), 3);
+    }
     let start = 0, color = null;
     for (let i = 0; i <= n; i++) {
         const p = scene.track.frames[i];
@@ -188,27 +204,35 @@ function fillDetails() {
     for (const message of (data.warnings || []))
         if (typeof message === 'string')
             note(message);
-    eventButtons = [];
+    if (!data.watch || watch.range)
+        fillEventList();
+    drawStrip();
+}
+function fillEventList() {
+    const group = watch.range;
+    const events = group ? (group.landings || []) : data.events.filter(e => e.type === 'bounce' && data.indices.has(e.frame));
+    eventButtons = new Map();
     $('event-list').replaceChildren();
-    $('event-meta').textContent = events.length ? '点击定位原帧' : '';
+    $('event-meta').textContent = group?.landings ? '回合 ' + group.number + ' · ' + events.length + ' 个候选 · 点击定位原帧'
+        : events.length ? '全片 · 点击定位原帧' : '';
     for (const [n, ev] of events.entries()) {
         const b = document.createElement('button'), time = document.createElement('time'), i = document.createElement('i');
         b.className = 'event-chip';
         time.textContent = timecode(ev.t ?? data.byFrame.get(ev.frame).t);
         const label = ev.source === 'manual' ? '人工触台 ' : '落点 ';
-        b.append(i, document.createTextNode(label + String(n + 1).padStart(2, '0')), time);
+        b.append(i, document.createTextNode(label + String(ev.number ?? n + 1).padStart(2, '0')), time);
         b.title = '定位到 F ' + ev.frame;
         b.onclick = () => player.seek(data.indices.get(ev.frame));
         $('event-list').append(b);
-        eventButtons.push({ button: b, frame: ev.frame });
+        eventButtons.set(ev.frame, b);
     }
     if (!events.length) {
         const empty = document.createElement('p');
         empty.className = 'empty';
-        empty.textContent = '本回合暂无可定位的落点。';
+        empty.textContent = group && !group.landings && watch.rallies.length
+            ? '回合间隙，可使用上方回合选择器跳转。' : '本回合暂无可定位的落点。';
         $('event-list').append(empty);
     }
-    drawStrip();
 }
 function sessionTitle(d) {
     return d.title || d.name || d.id;
@@ -237,8 +261,9 @@ async function loadSession(id) {
     for (const id of ['edit', 'play', 'scrub'])
         $(id).disabled = false;
     scene.setData(d, player.continuous);
+    watch.load(d);
     fillDetails();
-    player.setData(d);
+    player.setData(d, watch.rallies.length > 1 ? watch.rallies[0] : null);
     if (!d.samples.some(s => s.table_corners))
         status('本回合需要球台标定。点击「校准与修正」可在原始帧选择四个桌面角点。');
     const url = new URL(location.href);
@@ -334,7 +359,7 @@ $('process-form').onsubmit = e => {
         $('source-path').reportValidity();
         return;
     }
-    startJob('/api/process', path ? { path } : { video_id }, '正在处理视频');
+    startJob('/api/process', { ...(path ? { path } : { video_id }), players: $('process-players').checked }, '正在处理视频');
 };
 for (const id of ['source-path', 'source-select'])
     $(id).addEventListener('input', () => $('source-path').setCustomValidity(''));

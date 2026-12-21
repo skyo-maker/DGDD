@@ -13,8 +13,9 @@ from zipfile import ZipFile
 import cv2
 import numpy as np
 
-from .camera import Camera
+from .camera import Camera, HALF_WIDTH
 from .flight import reconstruct
+from ..watch import MAX_FRAME_STEP, measure_flight
 
 
 def _camera(archive, view):
@@ -55,7 +56,32 @@ def _image_contact(t, uv):
     return best[1] if best else None
 
 
-def evaluate(archive_path):
+def _reference(t, xyz, ids):
+    return measure_flight(dict(frame=i, t=t[i], x=xyz[i, 0], y=xyz[i, 1], z=xyz[i, 2])
+                          for i in ids)
+
+
+def _net_height(t, xyz):
+    """Offline error analysis on isolated strokes only. Never stored in a replay."""
+    for i, (a, b) in enumerate(zip(xyz, xyz[1:])):
+        if not 0 < t[i + 1] - t[i] <= MAX_FRAME_STEP:
+            continue
+        if a[1] == 0 and i and 0 < t[i] - t[i - 1] <= MAX_FRAME_STEP:
+            if xyz[i - 1, 1] * b[1] < 0 and abs(a[0]) <= HALF_WIDTH + .1525:
+                return a[2]
+        elif a[1] * b[1] < 0:
+            x, _, z = a + (b - a) * (a[1] / (a[1] - b[1]))
+            if abs(x) <= HALF_WIDTH + .1525:
+                return z
+    return None
+
+
+def _absolute_errors(values):
+    return dict(count=len(values), median=float(np.median(values)) if values else None,
+                p90=float(np.percentile(values, 90)) if values else None)
+
+
+def evaluate(archive_path, watch=False):
     """Report stroke coverage, frame coverage and per-stroke mean Euclidean errors."""
     reports = []
     with ZipFile(archive_path) as archive:
@@ -69,6 +95,7 @@ def evaluate(archive_path):
             if not files:
                 raise ValueError(f"Missing TT3D noisy {view} observations")
             errors, frame_count, pred_count = [], 0, 0
+            speed_errors, net_errors = [], []
             for name in files:
                 raw = archive.read(name)
                 data = np.loadtxt(
@@ -93,6 +120,17 @@ def evaluate(archive_path):
                 predicted = np.array([[p["x"], p["y"], p["z"]] for p in samples])
                 errors.append(float(np.linalg.norm(predicted - truth[ids], axis=1).mean()) * 100)
                 pred_count += len(samples)
+                if watch:
+                    # Speed must refer to the same time interval. For clearance
+                    # compare each curve at its own crossing of the net plane.
+                    estimate = measure_flight(samples)
+                    reference = _reference(t, truth, ids)
+                    if estimate["speed_kmh"] is not None and reference["speed_kmh"] is not None:
+                        speed_errors.append(abs(estimate["speed_kmh"] - reference["speed_kmh"]))
+                    # The net height and ball radius cancel in the difference.
+                    actual, fitted = _net_height(t, truth), _net_height(t[ids], predicted)
+                    if actual is not None and fitted is not None:
+                        net_errors.append(abs(fitted - actual) * 100)
             reports.append(
                 dict(
                     view=view,
@@ -104,10 +142,15 @@ def evaluate(archive_path):
                     p90_stroke_error_cm=float(np.percentile(errors, 90)) if errors else None,
                 )
             )
+            if watch:
+                reports[-1].update(speed_error_kmh=_absolute_errors(speed_errors),
+                                   clearance_error_cm=_absolute_errors(net_errors))
     return reports
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
-    print(json.dumps(evaluate(parser.parse_args().archive), indent=2))
+    parser.add_argument("--watch", action="store_true", help="Also compare mean speed and net clearance")
+    args = parser.parse_args()
+    print(json.dumps(evaluate(args.archive, watch=args.watch), indent=2))

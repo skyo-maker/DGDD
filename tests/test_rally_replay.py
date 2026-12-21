@@ -87,6 +87,9 @@ class ReplayServiceTest(unittest.TestCase):
                 self.assertEqual(code, 200)
                 baseline = json.loads(body)
                 self.assertEqual(baseline["presentation_version"], 1)
+                self.assertEqual(len(baseline["watch"]["rallies"]), 1)
+                self.assertTrue(any(f["speed_kmh"] > 0 for f in baseline["watch"]["flights"]))
+                self.assertTrue(all("net" not in f for f in baseline["watch"]["flights"]))
                 added = [s for s in baseline["samples"] if s["z"] is None and s["display"]]
                 self.assertGreater(len(added), 30)
                 self.assertTrue(all(isfinite(s["display"][k]) for s in added for k in "xyz"))
@@ -102,6 +105,7 @@ class ReplayServiceTest(unittest.TestCase):
                 revision = wait_for_job(body)
                 self.assertEqual(revision["parent_id"], "wtt-side")
                 self.assertEqual(revision["presentation_version"], 1)
+                self.assertTrue(revision["watch"]["flights"])
                 self.assertTrue(all("phase" in s and "display" in s for s in revision["samples"]))
                 self.assertTrue(revision["samples"][fid]["display"])
                 self.assertTrue(any(e["frame"]==fid and e["source"]=="manual" for e in revision["events"]))
@@ -130,6 +134,7 @@ class ReplayServiceTest(unittest.TestCase):
                 self.assertEqual((new["width"], new["height"], new["frame_count"]), (960, 540, 8))
                 self.assertEqual(new["ball_source"], "detector")
                 self.assertEqual(new["presentation_version"], 1)
+                self.assertEqual(new["watch"]["version"], 2)
                 self.assertTrue(any(p["u"] is not None for p in new["samples"]))
                 self.assertEqual(len(new["video_sha256"]), 64)
             finally:

@@ -1,0 +1,226 @@
+/* Keep the active rally and its score next to the transport even in long clips. */
+#flight-readout {
+  position: absolute;
+  top: 45px;
+  left: 12px;
+  max-width: calc(100% - 24px);
+  background: #121b17cf;
+  border-radius: 4px;
+  color: var(--warm);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 9px;
+  pointer-events: none;
+}
+
+.player-option { margin-bottom: 16px; font-size: 12px; }
+#rally-panel {
+  padding-bottom: 11px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.rally-bar, .rally-nav, .score-bar, .score-buttons, #range-tools,
+.watch-heading, .heat-axis, .heat-key, .next-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rally-bar, .score-bar, .rally-nav, #range-tools { flex-wrap: wrap; }
+.rally-bar, .heat-axis, .heat-key, .next-heading { justify-content: space-between; }
+.rally-nav { gap: 5px; }
+#rally-mode { color: var(--cyan); }
+.rally-nav select, .score-buttons button, #range-tools button {
+  border: 1px solid #405047;
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  padding: 6px 10px;
+}
+.rally-nav select { max-width: min(245px,65vw); }
+.score-buttons { gap: 4px; }
+.score-tally {
+  display: grid;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+#score-points {
+  font: 600 18px var(--mono);
+  letter-spacing: -.06em;
+  color: var(--lime);
+  white-space: pre;
+}
+.score-buttons button[aria-pressed=true] {
+  color: #12251a;
+  background: var(--lime);
+  border-color: var(--lime);
+}
+.score-buttons [data-result=skip][aria-pressed=true] {
+  background: var(--warm);
+  border-color: var(--warm);
+}
+#range-tools, #watch-message {
+  color: var(--muted);
+  margin-top: 10px;
+  font-size: 12px;
+}
+#range-tools { border-top: 1px solid var(--line); padding-top: 10px; }
+#range-label { color: var(--cyan); }
+#watch-message { color: var(--warm); }
+
+#watch { margin-top: 22px; scroll-margin-top: 20px; }
+.watch-heading { margin-bottom: 12px; gap: 14px; }
+.watch-heading h2 { font-size: 18px; }
+#watch-export { margin-left: auto; font-size: 12px; padding: 7px 11px; }
+.watch-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.08fr);
+  gap: 14px;
+  align-items: stretch;
+}
+.watch-grid .card-head > span, .heat-axis, .lane-axis, .heat-key,
+#transition-summary, .watch-hint, .watch-foot {
+  color: var(--muted);
+  font-size: 12px;
+}
+.heat-body { padding: 12px 18px 16px; }
+.heat-axis, .heat-key { margin-left: 34px; font-size: 11px; }
+.heat-layout { display: grid; grid-template-columns: 34px minmax(0,1fr); margin: 6px 0; }
+.lane-axis { display: grid; align-items: center; font-size: 11px; }
+#heat-table {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0,1fr));
+  grid-template-rows: repeat(3, 1fr);
+  height: clamp(150px, 14vw, 230px);
+  position: relative;
+  border: 1px solid #87ada4;
+  border-radius: 3px;
+  background: #638a80;
+  gap: 1px;
+}
+#heat-table::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: calc(50% - 1px);
+  width: 2px;
+  background: #e4efe4;
+  box-shadow: 0 0 0 1px #182e29;
+  pointer-events: none;
+}
+#heat-table button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  font: 600 18px var(--mono);
+  padding: 0;
+}
+#heat-table button:disabled { opacity: 1; }
+#heat-table button:enabled:hover { filter: none; }
+#heat-table button > * { pointer-events: none; }
+#heat-table small { font: 500 12px var(--mono); }
+#heat-table small:empty { display: none; }
+#heat-table .origin {
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.1;
+  box-shadow: inset 0 0 0 3px var(--warm), inset 0 0 0 4px #473f26;
+}
+.heat-key i {
+  display: inline-block;
+  width: 60px;
+  height: 7px;
+  margin: 0 4px;
+  background: linear-gradient(to right,#1b3836,#29736a,#8bc995,#d4f47b);
+}
+.next-heading { margin: 12px 0 3px; min-height: 26px; }
+.next-heading h3 { font-size: 14px; }
+#clear-zone { color: var(--cyan); }
+#transition-list {
+  margin-top: 8px;
+  display: grid;
+  gap: 7px;
+  align-content: start;
+  min-height: 68px;
+}
+#transition-list > div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(20px,1fr) auto;
+  gap: 12px;
+  color: #dce9e2;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#transition-list i {
+  height: 5px;
+  background: linear-gradient(to right,var(--cyan) var(--share),#314039 var(--share));
+  border-radius: 2px;
+}
+.watch-hint, .watch-foot { line-height: 1.7; margin-top: 14px; font-size: 11px; }
+.watch-foot { font-size: 12px; }
+.flights-card .watch-hint { margin: 12px 16px 16px; }
+.flight-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.flight-scroll { max-height: clamp(285px,25vw,385px); overflow-y: auto; }
+.flight-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.flight-table thead { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+.flight-table th, .flight-table td { padding: 7px 10px; font-weight: 400; }
+.flight-table th { color: #c7d2c9; }
+.flight-table small { color: var(--muted); }
+.flight-table td { border-bottom: 1px solid #2d3831; }
+.flight-table :is(td,th):not(:nth-child(2)) { text-align: center; }
+.flight-table td:last-child { color: var(--muted); font-size: 11px; }
+.flight-table td.caution { color: var(--warm); }
+.flight-table td:nth-child(2) {
+  background: linear-gradient(to right,#a9d15b24 var(--speed,0%),transparent var(--speed,0%)) center / 100% 60% no-repeat;
+}
+.flight-table tr.active { background: #2b3e33; }
+.flight-table button { padding: 0; font-variant-numeric: tabular-nums; }
+.flight-table td:first-child button, .flight-table button:hover { color: var(--cyan); }
+.flight-table button:hover { text-decoration: underline; }
+
+@media (max-width: 980px) {
+  .watch-grid { grid-template-columns: minmax(0,1fr); }
+  #heat-table { height: clamp(145px,34vw,250px); }
+  .score-bar { flex: 1 0 100%; }
+  .score-buttons { margin-left: auto; }
+  .rally-nav { width: 100%; }
+  #rally-edit { margin-left: auto; }
+}
+@media (max-width: 560px) {
+  .mast { gap: 10px; padding: 0 10px; }
+  nav { gap: 8px; }
+  nav button { padding: 0; font-size: 12px; }
+  .brand b { font-size: 18px; }
+  .mast .primary { padding: 7px; }
+  .mast .primary span { display: none; }
+  .watch-heading, .score-bar { gap: 6px; }
+  .watch-heading h2 { font-size: 15px; }
+  .watch-heading button, #watch-export, .score-buttons button { padding: 5px 6px; font-size: 11px; }
+  #rally-select { flex: 1 1 65%; min-width: 0; max-width: none; }
+  #rally-mode { margin-right: 15%; }
+  #score-points { font-size: 15px; }
+  .score-tally { font-size: 10px; }
+  .score-buttons { gap: 3px; }
+  .heat-body { padding: 10px 12px; }
+  #heat-table button { font-size: 15px; }
+  #heat-table .origin { font-size: 11px; }
+  #heat-table small { font-size: 10px; }
+  #transition-list i { display: none; }
+  #transition-list > div { grid-template-columns: auto auto; justify-content: space-between; font-size: 11px; gap: 5px; }
+  .watch-grid .card-head > span { font-size: 10px; }
+  .flight-table td, .flight-table th { padding: 6px 4px; font-size: 11px; }
+  .flight-table small { display: block; }
+  .flight-metrics div { flex-direction: column; }
+  .flight-metrics small { font-size: 9px; }
+}

@@ -11,6 +11,7 @@ from .geometry.camera import Camera, fit_camera
 from .geometry.presentation import present_ball
 from .tracking import BallTracker, detect_bounces, read_annotations
 from .video import ShotRegistration, check_source, frame_rgb, input_path, source_record
+from .watch import analyze_watch
 
 
 def noop(progress, message):
@@ -257,6 +258,7 @@ def solve(state, title, report=noop):
                   ball_source=state["ball_source"], time_base=state.get("time_base"),
                   video_sha256=state["source"].get("sha256"), coordinates="metres; table centre; X width, Y length, Z up")
     add_presentation(replay, rows)
+    replay["watch"] = analyze_watch(replay)
     return replay
 
 

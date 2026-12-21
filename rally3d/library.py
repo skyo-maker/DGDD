@@ -9,6 +9,7 @@ from functools import lru_cache
 import numpy as np
 
 from .runtime import PACKAGE
+from .watch import WATCH_VERSION, analyze_watch
 
 EXAMPLES = PACKAGE / "examples"
 IDENTIFIER = re.compile(r"[A-Za-z0-9_-]{1,80}\Z")
@@ -34,6 +35,9 @@ def _read(path, mtime):
     if "presentation_version" not in replay and replay.get("shots"):
         from .pipeline import upgrade_replay
         upgrade_replay(record["input"], replay)
+    if replay.get("watch", {}).get("version", 0) < WATCH_VERSION:
+        # Refresh derived data in memory so v1 net records are never re-exported.
+        replay["watch"] = analyze_watch(replay)
     return record
 
 
