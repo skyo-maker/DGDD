@@ -1,0 +1,3 @@
+run.sh text eol=lf
+*.mjpg binary
+*.onnx binary

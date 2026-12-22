@@ -1,12 +1,14 @@
-param([int]$Port = 8765, [switch]$NoBrowser)
+param([int]$Port = 8765, [switch]$NoBrowser, [switch]$CheckGPU,
+      [ValidateSet("auto", "cpu", "cuda")][string]$Device)
 $ErrorActionPreference = "Stop"
 Set-Location -LiteralPath $PSScriptRoot
-if ($Port -gt 0) {
+if (!$CheckGPU -and $Port -gt 0) {
     $replayUrl = "http://127.0.0.1:$Port/"
     try {
         $catalog = Invoke-RestMethod -Uri ($replayUrl + "api/sessions") -TimeoutSec 2
         if ($catalog.PSObject.Properties["sessions"] -and $catalog.PSObject.Properties["videos"]) {
             Write-Output "Rally 3D is already running at $replayUrl"
+            if ($Device) { Write-Output "Restart the existing server to change the inference device." }
             if (!$NoBrowser) { Start-Process $replayUrl }
             exit 0
         }
@@ -28,7 +30,12 @@ foreach ($candidate in $interpreters) {
         continue
     }
     if ($LASTEXITCODE -ne 0) { continue }
+    if ($CheckGPU) {
+        & $interpreter.Source -m rally3d check-gpu
+        exit $LASTEXITCODE
+    }
     $launchArgs = @("-m", "rally3d", "serve", "--port", "$Port")
+    if ($Device) { $launchArgs += @("--device", $Device) }
     if (!$NoBrowser) { $launchArgs += "--open" }
     & $interpreter.Source @launchArgs
     exit $LASTEXITCODE

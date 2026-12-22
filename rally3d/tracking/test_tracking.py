@@ -27,9 +27,9 @@ class TrackingTests(unittest.TestCase):
             def infer_candidates(self, windows):
                 return [[(float(i * 30), 400., .95, 2.)] for i in windows]
 
-        with patch("onnxruntime.InferenceSession"), patch("rally3d.tracking.ball.BallDetector", Windows):
+        with patch("rally3d.tracking.ball.Model") as model, patch("rally3d.tracking.ball.BallDetector", Windows):
+            tracker = BallTracker()
             for length in (0, 1, 2, 8):
-                tracker = BallTracker()
                 for i in range(length):
                     tracker.add(np.full((108, 192, 3), 10 + i, np.uint8))
                 output = tracker.finish(np.arange(length) / 25)
@@ -37,6 +37,9 @@ class TrackingTests(unittest.TestCase):
                 for i, p in enumerate(output):
                     self.assertAlmostEqual(p["x"], 3 * (10 + i))
                     self.assertEqual(p["windows"], 3)
+                tracker.reset_shot()
+                self.assertEqual(tracker.detector.frames, [0, 0, 0])
+            model.assert_called_once()
 
     def test_isolated_outlier_requires_observation_to_replace(self):
         def at(x):

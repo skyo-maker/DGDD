@@ -9,6 +9,7 @@ import numpy as np
 from .geometry import CalibrationError, calibrate, reconstruct
 from .geometry.camera import Camera, fit_camera
 from .geometry.presentation import present_ball
+from .inference import CUDA, backend
 from .tracking import BallTracker, detect_bounces, read_annotations
 from .video import ShotRegistration, check_source, frame_rgb, input_path, source_record
 from .watch import analyze_watch
@@ -22,6 +23,12 @@ def extract(path, annotations=None, players=True, report=noop):
     """Keep sufficient evidence to refit without running neural networks again."""
     path = input_path(path)
     cv2.setNumThreads(2)
+    if players or not annotations:
+        provider, detail = backend()
+        if provider == CUDA:
+            report(.01, f"正在初始化 CUDA 模型 · {detail}（首次使用可能需要编译）")
+        else:
+            report(.01, f"正在初始化 CPU 模型 · {detail}")
     poses = None
     if players:
         from .players import PeopleTracker
@@ -63,8 +70,9 @@ def extract(path, annotations=None, players=True, report=noop):
                     poses.reset_tracks()
                 if tracker is not None:
                     balls.extend(tracker.finish(times[state["shots"][-1]["start"]:]))
+                    tracker.reset_shot()
                 state["shots"].append({"start": i})
-                if not annotations:
+                if not annotations and tracker is None:
                     tracker = BallTracker()
             times.append(t)
             if tracker is not None:
@@ -76,8 +84,11 @@ def extract(path, annotations=None, players=True, report=noop):
             state["frames"].append(dict(t=round(t, 8), pts=pts, shot=len(state["shots"])-1,
                                         warp=warp[:2].round(7).tolist(), people=people))
             if i % 5 == 0:
+                device = ""
+                if tracker is not None:
+                    device = " · 球检测 " + ("CUDA" if tracker.model.provider == CUDA else "CPU")
                 report(.02 + .73 * min(.99, (i+1)/(stream.frames or max(100, i+100))),
-                       f"正在提取第 {i+1} 帧的球与场景观测")
+                       f"正在提取第 {i+1} 帧的球与场景观测{device}")
         if not times:
             raise ValueError("视频未解码出任何画面。")
         if tracker is not None:

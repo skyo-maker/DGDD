@@ -1,0 +1,14 @@
+.build/
+*.key
+*.jks
+*.apk
+__pycache__/
+*.pyc
+*.log
+venv/
+*.apk.idsig
+/ssh.local.json
+/known_hosts*
+/demo.png
+/server.pid
+*.pass

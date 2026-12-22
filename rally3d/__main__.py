@@ -1,5 +1,6 @@
-"""Entry point: python -m rally3d serve | analyze | export."""
+"""Entry point: python -m rally3d serve | analyze | export | check-gpu."""
 import argparse
+import os
 from pathlib import Path
 import sys
 from threading import Timer
@@ -11,6 +12,7 @@ from .runtime import DEFAULT_STORE, use_local_runtime
 def main():
     parser = argparse.ArgumentParser(description="弧线 · 单目乒乓球三维回放")
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("check-gpu", help="运行四个模型并检查实际 CUDA 计算节点")
     serve = commands.add_parser("serve", help="启动本地回放工作台")
     serve.add_argument("--port", type=int, default=8765)
     serve.add_argument("--open", action="store_true", help="同时在浏览器打开")
@@ -27,8 +29,22 @@ def main():
     export.add_argument("output", type=Path)
     for cmd in (serve, analyze, export):
         cmd.add_argument("--store", type=Path, default=DEFAULT_STORE)
+    for cmd in (serve, analyze):
+        cmd.add_argument("--device", choices=("auto", "cuda", "cpu"), help="推理设备，默认自动选择")
     args = parser.parse_args()
+    if getattr(args, "device", None):
+        os.environ["RALLY3D_DEVICE"] = args.device
+    if args.command == "check-gpu":
+        os.environ["RALLY3D_DEVICE"] = "auto"
     use_local_runtime()
+    if args.command == "check-gpu":
+        from .inference import check_gpu
+        check_gpu()
+        return
+    if args.command in ("serve", "analyze"):
+        from .inference import backend
+        provider, detail = backend()
+        print(f"模型推理首选 {provider} · {detail}", flush=True)
     if args.command == "serve":
         from .service import make_server
         server = make_server(args.store, args.port)

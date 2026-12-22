@@ -8,17 +8,12 @@ from scipy.optimize import least_squares, linear_sum_assignment
 
 from participant.basketball.participant.player_detector import PlayerDetector, weights_path
 
+from .inference import Model
+
 
 POSE_MODEL = Path(__file__).parent / "models/pose_estimation_mediapipe_2023mar.onnx"
+POSE_OUTPUTS = ["Identity", "Identity_1", "Identity_4"]
 FLOOR = -.76
-
-
-def _session(path):
-    import onnxruntime as ort
-
-    options = ort.SessionOptions()
-    options.intra_op_num_threads = 3
-    return ort.InferenceSession(str(path), sess_options=options, providers=["CPUExecutionProvider"])
 
 
 def _match_cost(old, new):
@@ -34,7 +29,7 @@ class PeopleTracker:
     """Run on RGB frames, optionally with annotated player boxes in source pixels."""
 
     def __init__(self):
-        self._pose = _session(POSE_MODEL)
+        self._pose = Model(POSE_MODEL, outputs=POSE_OUTPUTS)
         self._people = None  # Load only when the caller needs image-based person boxes.
         self._previous = {}
         self._next_id = 1
@@ -55,8 +50,7 @@ class PeopleTracker:
                               [0, 256/side, -corner[1]*256/side]])
         crop = cv2.warpAffine(rgb, transform, (256, 256), borderMode=cv2.BORDER_CONSTANT)
         tensor = crop[None].astype(np.float32) / 255.
-        screen, confidence, relative = self._pose.run(
-            ["Identity", "Identity_1", "Identity_4"], {"input_1": tensor})
+        screen, confidence, relative = self._pose(tensor)
         confidence = float(confidence.item())
         if confidence < .55:
             return None
@@ -80,8 +74,7 @@ class PeopleTracker:
         h, w = rgb.shape[:2]
         if boxes is None:
             if self._people is None:
-                session = _session(weights_path())
-                self._people = PlayerDetector(lambda inp: session.run(None, {"images": inp})[0],
+                self._people = PlayerDetector(Model(weights_path()),
                                               classes=[0], layout="e2e", top_k=24)
             detections = self._people.detect(rgb)
             boxes = [{"box": d[:4].tolist(), "box_confidence": float(d[4])} for d in detections

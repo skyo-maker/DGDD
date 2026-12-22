@@ -8,24 +8,18 @@ import numpy as np
 from scipy.optimize import least_squares
 
 from .camera import Camera, CalibrationError, HALF_LENGTH, HALF_WIDTH, WORLD_CORNERS, fit_camera
+from ..inference import Model
+
+TABLE_MODEL = Path(__file__).resolve().parents[2] / "participant/pingpang/participant/weights/table.onnx"
 
 
 def _table_box(frames):
     # The distributed preliminary model estimates only a search region.
     from participant.pingpang.participant.table_detector import TableDetector
 
-    weights = (
-        Path(__file__).resolve().parents[2] / "participant/pingpang/participant/weights/table.onnx"
-    )
-    if not weights.is_file():
+    if not TABLE_MODEL.is_file():
         raise CalibrationError("缺少球台定位权重，请提供四角或台面框。")
-    net = cv2.dnn.readNetFromONNX(str(weights))
-
-    def infer(tensor):
-        net.setInput(tensor)
-        return net.forward()
-
-    detector = TableDetector(infer)
+    detector = TableDetector(Model(TABLE_MODEL))
     # The network outputs an 80x48 region. One player's shirt or a blocked
     # corner can move it several cells. Vote in the registered reference view.
     boxes = []

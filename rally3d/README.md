@@ -40,16 +40,45 @@
 - **可靠性**　只使用原始分段拟合，开关「连续观赛」不会改变统计。无拟合或校正后区间截断了飞行段时，球速显示为横线。慢动作、低帧率、标定误差和深度敏感都会影响估计。不同机位的近远端可能对应不同选手，全片热力图按各镜头的球台坐标汇总。
 - **保存**　回合校正和记分自动保存在当前浏览器、当前站点和该回放编号下。换浏览器、端口或另存新回放不会沿用。点击「导出全片统计」下载独立 JSON，包含校正后的回合范围、逐回合比分、逐球记录、18 个区的次数和 18×18 转移次数矩阵。行是上一球，列是下一球，索引从 0 开始，对应 `zones`。该文件保留标为「不计」的回合供核对。原始回放 JSON 只含自动结果。
 
+### 独显加速与自检
+
+双击启动脚本后，处理新视频会优先使用 NVIDIA CUDA 运行球检测、球台定位、人体检测和姿态估计。处理窗口显示球检测当前使用 CUDA 还是 CPU，启动窗口列出各模型首次推理时的执行提供程序。部分算子仍可能由 CPU 执行。视频解码、几何拟合和浏览器 Canvas 回放沿用原流程。观看已生成的回放通常无需再次运行模型。
+
+在项目根目录打开 PowerShell，按需执行以下命令。切换设备前先关闭旧服务。
+
+```powershell
+# 逐个运行模型，核对实际执行的 CUDA 计算节点，无需启动工作台
+.\start-rally3d.cmd -CheckGPU
+
+# 要求启用 CUDA，模型无法启用 CUDA 时明确报错
+.\start-rally3d.cmd -Device cuda
+
+# 只使用 CPU
+.\start-rally3d.cmd -Device cpu
+```
+
+自检使用测试张量运行四个模型，排除数据拷贝后，每个模型都至少有一个 CUDA 计算节点才会通过。首次运行或更换驱动后可能需要一两分钟编译内核。Windows 默认复用 `out/rally3d/cuda-cache`，已有的 `CUDA_CACHE_PATH` 设置优先。自检不会生成回放。
+
+默认 `auto` 模式下，CUDA 不可用或运行失败时，受影响的模型会自动改用 CPU，并在启动窗口说明原因。若提示 `cuInit 100`，可用 `nvidia-smi` 和 Windows 设备管理器检查显卡状态，恢复后重启工作台再自检。命令行 `serve` 和 `analyze` 支持 `--device auto|cuda|cpu`，也可用环境变量 `RALLY3D_DEVICE` 设置默认值。
+
 ### 环境与命令行
 
-已在 Windows、Python 3.12、CPU ONNX Runtime 上跑通。仓库需保留 `participant/pingpang/participant` 的找球、台框模型及检测代码，默认姿态分析还使用 `participant/basketball/participant` 的人体检测器。姿态权重与许可在 [models](models/README.md)。迁移项目时应先取回 Git LFS 管理的比赛视频。
+已在 Windows、Python 3.12、CPU 和 CUDA ONNX Runtime 上跑通。仓库需保留 `participant/pingpang/participant` 的找球、台框模型及检测代码，默认姿态分析还使用 `participant/basketball/participant` 的人体检测器。姿态权重与许可在 [models](models/README.md)。迁移项目时应先取回 Git LFS 管理的比赛视频。
 
-当前电脑可直接用启动脚本。新机器可以在项目根目录创建虚拟环境并安装依赖。
+当前电脑可直接用启动脚本。64 位 Windows 上的 CPython 3.12 会优先选择本地匹配的 `out/pydeps_gpu` 运行库，并可复用 PyTorch 随附的 CUDA 12 和 cuDNN 9。该目录不随 Git 分发。新机器可以在项目根目录创建虚拟环境并安装 CPU 依赖。
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python -m pip install -r rally3d\requirements.txt
 .\.venv\Scripts\python -m rally3d serve --open
+```
+
+新环境使用 NVIDIA 独显时，先确保显卡驱动正常。关闭服务，在同一虚拟环境中将 CPU 版替换为 GPU 版，两种包共用 `onnxruntime` 模块，应避免混装。
+
+```powershell
+.\.venv\Scripts\python -m pip uninstall -y onnxruntime
+.\.venv\Scripts\python -m pip install "onnxruntime-gpu[cuda,cudnn]==1.23.2"
+.\.venv\Scripts\python -m rally3d check-gpu
 ```
 
 下列命令中的 `python` 指装有这些依赖的解释器。启动器支持用 `RALLY3D_PYTHON` 显式指定路径。浏览器端使用原生 JavaScript 和 Canvas，无需 npm、CDN 或云推理服务。

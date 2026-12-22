@@ -9,6 +9,8 @@ import numpy as np
 
 from participant.pingpang.participant.ball_detector import BallDetector
 
+from ..inference import Model
+
 
 DEFAULT_MODEL = (
     Path(__file__).resolve().parents[2] / "participant/pingpang/participant/weights/ball.onnx"
@@ -84,17 +86,15 @@ def _select(options, times):
 
 
 class BallTracker:
-    """Offline RGB stream. Construct one tracker per shot and finish with its PTS."""
+    """Offline RGB stream. Finish each shot with its own PTS before resetting."""
 
     def __init__(self, model_path=DEFAULT_MODEL):
-        import onnxruntime as ort
+        self.model = Model(model_path, threads=4)
+        self.reset_shot()
 
-        opts = ort.SessionOptions()
-        opts.intra_op_num_threads = 4
-        session = ort.InferenceSession(str(model_path), sess_options=opts,
-                                       providers=["CPUExecutionProvider"])
-        name = session.get_inputs()[0].name
-        self.detector = BallDetector(lambda x: session.run(None, {name: x})[0], model_path)
+    def reset_shot(self):
+        # Keep the expensive inference session, never the previous RGB window.
+        self.detector = BallDetector(self.model, self.model.path)
         self._pending = defaultdict(list)
         self._options = []
         self._size = None
